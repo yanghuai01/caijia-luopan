@@ -1,0 +1,5 @@
+# 运行所需依赖（Python 3.10+，已在 Python 3.13.14 / 3.14.0 验证）
+# 其余功能（数据读取、工具计算、Web 界面、智能体）均使用 Python 标准库，无需额外安装
+matplotlib>=3.8
+pandas>=2.0      # 仅审计 notebook（notebooks/）使用；只运行界面/智能体/测试可不装
+pytest>=7.0

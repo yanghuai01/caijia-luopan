@@ -1,0 +1,420 @@
+{
+  "answer": "（离线演示模式：以下结果由本地规则解析问题并调用真实工具计算，未调用大模型。）\n\n**菠菜 的季节性（2025,2026 年，12 个月份齐全）**\n- 最贵月份：**8月**（季节指数 174.9）；最便宜月份：**3月**（季节指数 56.1）\n- 全年平均（12 个月均价的平均）：3.058 元/斤（6.115 元/公斤）\n- 各月季节指数（100=全年平均）：1月 92.8、2月 85.8、3月 56.1、4月 61.9、5月 69.5、6月 93.3、7月 111.8、8月 174.9、9月 137.7、10月 102.4、11月 100.4、12月 113.4\n\n解读：季节指数高于 100 表示该月均价高于全年平均，低于 100 表示低于全年平均；8月最高（174.9），3月最低（56.1）。这是 2025–2026 两年的历史规律，不代表未来必然重复，也不能归因于单一原因。\n口径与提示：价格为北京新发地单一市场挂牌批发价的简单平均（元/斤；元/公斤=×2），无成交量权重，不是官方加权平均价；春节休市 15 天无报价；以上仅作描述性分析，不构成因果结论或采购指令。",
+  "mode": "offline_demo",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "seasonal_profile",
+      "arguments": {
+        "product": "菠菜"
+      },
+      "ok": true,
+      "elapsed_ms": 0,
+      "result": {
+        "ok": true,
+        "product": "菠菜",
+        "years_used": [
+          2025,
+          2026
+        ],
+        "annual_mean_yuan_per_jin": 3.058,
+        "annual_mean_yuan_per_kg": 6.115,
+        "monthly": [
+          {
+            "month": 1,
+            "month_label": "1月",
+            "avg_price_yuan_per_jin": 2.836,
+            "avg_price_yuan_per_kg": 5.672,
+            "seasonal_index": 92.8,
+            "n_days": 58,
+            "by_year": {
+              "2025": 2.054,
+              "2026": 3.518
+            }
+          },
+          {
+            "month": 2,
+            "month_label": "2月",
+            "avg_price_yuan_per_jin": 2.624,
+            "avg_price_yuan_per_kg": 5.249,
+            "seasonal_index": 85.8,
+            "n_days": 45,
+            "by_year": {
+              "2025": 2.198,
+              "2026": 3.112
+            }
+          },
+          {
+            "month": 3,
+            "month_label": "3月",
+            "avg_price_yuan_per_jin": 1.716,
+            "avg_price_yuan_per_kg": 3.432,
+            "seasonal_index": 56.1,
+            "n_days": 62,
+            "by_year": {
+              "2025": 1.564,
+              "2026": 1.869
+            }
+          },
+          {
+            "month": 4,
+            "month_label": "4月",
+            "avg_price_yuan_per_jin": 1.891,
+            "avg_price_yuan_per_kg": 3.782,
+            "seasonal_index": 61.9,
+            "n_days": 60,
+            "by_year": {
+              "2025": 2.091,
+              "2026": 1.692
+            }
+          },
+          {
+            "month": 5,
+            "month_label": "5月",
+            "avg_price_yuan_per_jin": 2.124,
+            "avg_price_yuan_per_kg": 4.248,
+            "seasonal_index": 69.5,
+            "n_days": 62,
+            "by_year": {
+              "2025": 2.377,
+              "2026": 1.871
+            }
+          },
+          {
+            "month": 6,
+            "month_label": "6月",
+            "avg_price_yuan_per_jin": 2.852,
+            "avg_price_yuan_per_kg": 5.704,
+            "seasonal_index": 93.3,
+            "n_days": 60,
+            "by_year": {
+              "2025": 3.105,
+              "2026": 2.599
+            }
+          },
+          {
+            "month": 7,
+            "month_label": "7月",
+            "avg_price_yuan_per_jin": 3.42,
+            "avg_price_yuan_per_kg": 6.84,
+            "seasonal_index": 111.8,
+            "n_days": 62,
+            "by_year": {
+              "2025": 3.54,
+              "2026": 3.299
+            }
+          },
+          {
+            "month": 8,
+            "month_label": "8月",
+            "avg_price_yuan_per_jin": 5.349,
+            "avg_price_yuan_per_kg": 10.698,
+            "seasonal_index": 174.9,
+            "n_days": 62,
+            "by_year": {
+              "2025": 6.174,
+              "2026": 4.523
+            }
+          },
+          {
+            "month": 9,
+            "month_label": "9月",
+            "avg_price_yuan_per_jin": 4.211,
+            "avg_price_yuan_per_kg": 8.423,
+            "seasonal_index": 137.7,
+            "n_days": 60,
+            "by_year": {
+              "2025": 4.552,
+              "2026": 3.87
+            }
+          },
+          {
+            "month": 10,
+            "month_label": "10月",
+            "avg_price_yuan_per_jin": 3.131,
+            "avg_price_yuan_per_kg": 6.261,
+            "seasonal_index": 102.4,
+            "n_days": 62,
+            "by_year": {
+              "2025": 3.973,
+              "2026": 2.289
+            }
+          },
+          {
+            "month": 11,
+            "month_label": "11月",
+            "avg_price_yuan_per_jin": 3.07,
+            "avg_price_yuan_per_kg": 6.14,
+            "seasonal_index": 100.4,
+            "n_days": 60,
+            "by_year": {
+              "2025": 3.792,
+              "2026": 2.347
+            }
+          },
+          {
+            "month": 12,
+            "month_label": "12月",
+            "avg_price_yuan_per_jin": 3.466,
+            "avg_price_yuan_per_kg": 6.933,
+            "seasonal_index": 113.4,
+            "n_days": 52,
+            "by_year": {
+              "2025": 3.913,
+              "2026": 2.807
+            }
+          }
+        ],
+        "peak_month": {
+          "month": 8,
+          "month_label": "8月",
+          "seasonal_index": 174.9
+        },
+        "trough_month": {
+          "month": 3,
+          "month_label": "3月",
+          "seasonal_index": 56.1
+        },
+        "definition": "季节指数 = 某月多年（或指定年份）平均的日价格 / 12 个月均价的算术平均 × 100；>100 表示高于全年平均，<100 表示低于全年平均。",
+        "notes": [
+          "月均价分母为各月有报价天数；春节休市日期无报价不参与计算。",
+          "季节指数只反映该品种在数据年份内的月度高低规律，不代表未来必然重复，也不构成因果解释。",
+          "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+        ],
+        "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "plot_price_chart",
+      "arguments": {
+        "chart_type": "monthly_bar",
+        "product": "菠菜",
+        "unit": "元/斤"
+      },
+      "ok": true,
+      "elapsed_ms": 309,
+      "result": {
+        "ok": true,
+        "chart_type": "monthly_bar",
+        "chart_path": "data/output/charts/monthly_bar_c3f354ff.png",
+        "table_path": "data/output/tables/monthly_bar_c3f354ff.csv",
+        "unit": "元/斤",
+        "n_points": 24,
+        "generated_at": "2026-12-22T15:32:44",
+        "notes": [
+          "图表基于新发地挂牌报价的简单平均，非官方加权指数。",
+          "图中纵轴/数值单位：元/斤；数据时间范围与定义见标题与指标口径说明。"
+        ],
+        "data_summary": {
+          "n_points": 24,
+          "sample_rows": [
+            {
+              "month": "2025-01",
+              "product": "菠菜",
+              "avg_price_yuan_per_jin": 2.054,
+              "avg_price_yuan_per_kg": 4.107,
+              "n_days": 27
+            },
+            {
+              "month": "2025-02",
+              "product": "菠菜",
+              "avg_price_yuan_per_jin": 2.198,
+              "avg_price_yuan_per_kg": 4.396,
+              "n_days": 24
+            },
+            {
+              "month": "2025-03",
+              "product": "菠菜",
+              "avg_price_yuan_per_jin": 1.564,
+              "avg_price_yuan_per_kg": 3.127,
+              "n_days": 31
+            }
+          ],
+          "note": "绘图明细已保存到 table_path，界面展示见 chart_path。"
+        },
+        "caption": "菠菜月均价（~，元/斤）"
+      }
+    }
+  ],
+  "charts": [
+    {
+      "path": "data/output/charts/monthly_bar_c3f354ff.png",
+      "table_path": "data/output/tables/monthly_bar_c3f354ff.csv",
+      "chart_type": "monthly_bar",
+      "unit": "元/斤",
+      "caption": "菠菜月均价（~，元/斤）"
+    }
+  ],
+  "tables": [
+    {
+      "title": "菠菜 季节指数（年份：2025,2026）",
+      "columns": [
+        "月份",
+        "月均价(元/斤)",
+        "月均价(元/公斤)",
+        "季节指数",
+        "有报价天数"
+      ],
+      "rows": [
+        [
+          "1月",
+          "2.836",
+          "5.672",
+          "92.8",
+          58
+        ],
+        [
+          "2月",
+          "2.624",
+          "5.249",
+          "85.8",
+          45
+        ],
+        [
+          "3月",
+          "1.716",
+          "3.432",
+          "56.1",
+          62
+        ],
+        [
+          "4月",
+          "1.891",
+          "3.782",
+          "61.9",
+          60
+        ],
+        [
+          "5月",
+          "2.124",
+          "4.248",
+          "69.5",
+          62
+        ],
+        [
+          "6月",
+          "2.852",
+          "5.704",
+          "93.3",
+          60
+        ],
+        [
+          "7月",
+          "3.420",
+          "6.840",
+          "111.8",
+          62
+        ],
+        [
+          "8月",
+          "5.349",
+          "10.698",
+          "174.9",
+          62
+        ],
+        [
+          "9月",
+          "4.211",
+          "8.423",
+          "137.7",
+          60
+        ],
+        [
+          "10月",
+          "3.131",
+          "6.261",
+          "102.4",
+          62
+        ],
+        [
+          "11月",
+          "3.070",
+          "6.140",
+          "100.4",
+          60
+        ],
+        [
+          "12月",
+          "3.466",
+          "6.933",
+          "113.4",
+          52
+        ]
+      ]
+    }
+  ],
+  "warnings": [],
+  "elapsed_ms": 310,
+  "question": "菠菜哪几个月通常最贵？用季节指数说明。",
+  "run_at": "2026-12-22T15:32:44",
+  "independent_check": {
+    "passed": true,
+    "n_checks": 6,
+    "checks": [
+      {
+        "label": "峰值月份",
+        "expected_independent": 8,
+        "actual_tool": 8,
+        "passed": true
+      },
+      {
+        "label": "谷值月份",
+        "expected_independent": 3,
+        "actual_tool": 3,
+        "passed": true
+      },
+      {
+        "label": "峰值季节指数",
+        "expected_independent": 174.9,
+        "actual_tool": 174.9,
+        "passed": true
+      },
+      {
+        "label": "谷值季节指数",
+        "expected_independent": 56.1,
+        "actual_tool": 56.1,
+        "passed": true
+      },
+      {
+        "label": "12个月季节指数逐项一致",
+        "expected_independent": [
+          92.8,
+          85.8,
+          56.1,
+          61.9,
+          69.5,
+          93.3,
+          111.8,
+          174.9,
+          137.7,
+          102.4,
+          100.4,
+          113.4
+        ],
+        "actual_tool": [
+          92.8,
+          85.8,
+          56.1,
+          61.9,
+          69.5,
+          93.3,
+          111.8,
+          174.9,
+          137.7,
+          102.4,
+          100.4,
+          113.4
+        ],
+        "passed": true
+      },
+      {
+        "label": "全部工具调用成功",
+        "expected_independent": true,
+        "actual_tool": true,
+        "passed": true
+      }
+    ]
+  },
+  "ui_demo_url": "http://127.0.0.1:8765/?q=%E8%8F%A0%E8%8F%9C%E5%93%AA%E5%87%A0%E4%B8%AA%E6%9C%88%E9%80%9A%E5%B8%B8%E6%9C%80%E8%B4%B5%EF%BC%9F%E7%94%A8%E5%AD%A3%E8%8A%82%E6%8C%87%E6%95%B0%E8%AF%B4%E6%98%8E%E3%80%82"
+}

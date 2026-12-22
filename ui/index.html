@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <title>菜价罗盘 · 新发地蔬菜价格分析智能体</title>
+  <link rel="stylesheet" href="/static/style.css?v=__ASSET_V__" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.2" opacity="0.9"/>
+            <circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1.2" opacity="0.45" stroke-dasharray="2 4"/>
+            <path d="M24 10 L28.2 24 L24 38 L19.8 24 Z" fill="currentColor" opacity="0.92"/>
+            <path d="M24 15.5 L26.2 24 L24 32.5 L21.8 24 Z" fill="#143c33"/>
+            <circle cx="24" cy="24" r="2.1" fill="#f3c96b"/>
+            <path d="M11 24h4M33 24h4M24 11v4M24 33v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">菜价罗盘</h1>
+          <p class="brand-sub">新发地蔬菜价格分析智能体</p>
+        </div>
+      </div>
+
+      <section class="side-card data-card">
+        <h2>数据底座</h2>
+        <div class="data-badges">
+          <span class="pill light" id="badge-range">2025-01-01 ~ 2026-12-21</span>
+          <span class="pill light" id="badge-rows">72,663 行</span>
+          <span class="pill light" id="badge-products">152 个品种</span>
+        </div>
+        <p class="data-note">北京新发地挂牌批发价 · 单位 元/斤（×2 为元/公斤）<br/>无成交量权重 · 非官方加权指数 · 春节休市 15 天未插值</p>
+      </section>
+
+      <section class="side-card">
+        <h2>试试这样问</h2>
+        <div class="samples" id="samples"></div>
+      </section>
+
+      <section class="side-card caps-card">
+        <h2>能做什么</h2>
+        <ul class="caps">
+          <li>月均价 · 环比 · 同比</li>
+          <li>价格波动率排行（CV）</li>
+          <li>季节指数与最贵月份</li>
+          <li>历史分位与中位数</li>
+          <li>走势图 / 排行图 / 热力图</li>
+        </ul>
+      </section>
+
+      <div class="side-foot">
+        <p>数据来源：北京新发地农产品批发市场公开价格行情</p>
+        <p>初始清洗参考：George-liu-1102（MIT License）</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">蔬菜价格波动分析与采购参考智能体</h1>
+          <p class="page-sub">用自然语言提问，智能体自主选择工具、计算指标、绘制图表并给出带口径的文字解读。</p>
+        </div>
+        <div class="mode-wrap">
+          <div class="mode-line">
+            <span class="mode-badge" id="mode-badge"><i class="dot"></i><span id="mode-text">正在检测…</span></span>
+            <button type="button" class="settings-btn" id="open-settings" title="填写 API Key、选择模型（支持硅基流动 SiliconFlow 等）">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54h.02A1.7 1.7 0 0 0 10.05 3V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.46 9v.02c.06.48.43.86.9 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>API 设置</span>
+              <i class="key-dot" id="key-dot" hidden></i>
+            </button>
+          </div>
+          <span class="mode-hint" id="mode-hint"></span>
+        </div>
+      </header>
+
+      <div class="chat" id="chat">
+        <section class="welcome" id="welcome">
+          <div class="welcome-eyebrow">PRICE COMPASS · 菜价罗盘</div>
+          <h2>今天想了解哪样菜的价格？</h2>
+          <p>我可以查询 2025–2026 年新发地 152 个蔬菜品种的挂牌价格，完成月均价、同环比、波动排行、季节指数、历史分位分析，并生成图表。每个数字都来自本地工具计算，调用过程可展开查看。</p>
+          <div class="welcome-grid">
+            <div class="welcome-item"><strong>月均价</strong><span>分母为有报价天数，附有效天数</span></div>
+            <div class="welcome-item"><strong>波动率</strong><span>样本标准差 / 均值，可设覆盖门槛</span></div>
+            <div class="welcome-item"><strong>季节指数</strong><span>12 个月均价相对全年平均</span></div>
+            <div class="welcome-item"><strong>历史分位</strong><span>当前价在近一年中的位置</span></div>
+          </div>
+          <p class="welcome-warn">提示：价格是单一市场挂牌价的简单平均，不含成交量权重；结论仅作描述性参考，不构成采购指令或因果判断。</p>
+        </section>
+      </div>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="composer">
+          <textarea id="question" rows="1" maxlength="600" placeholder="例如：2026 年 11 月大白菜的月均价是多少？环比、同比各是多少？"></textarea>
+          <button type="submit" id="send-btn">
+            <span class="btn-label">开始分析</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <p class="composer-hint">Enter 发送 · Shift + Enter 换行 · 回答中的“工具调用记录”可展开核对参数与返回值</p>
+      </footer>
+    </main>
+  </div>
+  <!-- API 设置弹窗：API Key 只保存在页面内存，不写入服务器或磁盘 -->
+  <div class="modal-backdrop" id="settings-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="settings-title">模型与 API 设置</h2>
+          <p class="modal-sub">打开界面就会先弹出本窗口：填写硅基流动（SiliconFlow）等 OpenAI 兼容服务的 API Key 并选择模型，即可让大模型自主调用工具；暂不填也可以，勾选下方「离线模式」直接进入（本地规则调度，数字同样由本地工具计算）。</p>
+        </div>
+        <button type="button" class="modal-close" id="settings-close" aria-label="关闭设置">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="provider-select">服务商</label>
+          <select id="provider-select"></select>
+          <p class="field-tip" id="provider-note"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="base-url">Base URL <em>接口地址</em></label>
+          <input id="base-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://api.siliconflow.cn/v1" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="api-key">API Key <em>只保存在当前页面内存</em></label>
+          <div class="key-row">
+            <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." />
+            <button type="button" class="ghost-btn" id="toggle-key">显示</button>
+          </div>
+          <p class="field-tip" id="key-tip"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="model-select">模型 <em>建议选择支持 Function Calling 的对话模型</em></label>
+          <div class="model-row">
+            <select id="model-select"></select>
+            <button type="button" class="ghost-btn" id="fetch-models">获取模型列表</button>
+          </div>
+          <input id="model-custom" type="text" class="hidden" autocomplete="off" spellcheck="false" placeholder="手动填写模型 ID，例如 deepseek-ai/DeepSeek-V4.1-Flash" />
+          <p class="field-tip" id="model-tip"></p>
+        </div>
+
+        <label class="offline-toggle" for="offline-mode">
+          <input type="checkbox" id="offline-mode" />
+          <span><strong>离线模式</strong>：不调用大模型，只用本地规则调度工具；计算口径与数字不变。勾选后点右下角「离线进入」即可直接使用界面；以后想启用在线模型，随时点右上角「API 设置」再填写。</span>
+        </label>
+
+        <div class="settings-status" id="settings-status" hidden></div>
+        <p class="privacy-note">密钥说明：API Key 只保存在当前浏览器页面的内存里，随每次提问转发给本机服务端后再调用模型接口，不写入磁盘、日志或报告；刷新或关闭页面即清除。录屏或提交前请点「清除密钥并切回离线」。建议先点「测试连接」确认密钥与模型可用。</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="ghost-btn danger" id="clear-key">清除密钥并切回离线</button>
+        <div class="foot-right">
+          <button type="button" class="ghost-btn" id="test-conn">测试连接</button>
+          <button type="button" class="primary-btn" id="apply-settings">保存并进入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js?v=__ASSET_V__"></script>
+  <!-- 看门狗（刻意用 ES5 语法，老浏览器也能执行）：若 app.js 没有执行（旧缓存、浏览器不兼容、被扩展拦截），
+       1.5 秒后在页面顶部给出明确提示，避免用户只看到「点了没反应」而不知道原因。 -->
+  <script>
+    window.setTimeout(function () {
+      if (window.__CJLPUI__) { return; }
+      var bar = document.createElement("div");
+      bar.id = "ui-boot-warning";
+      bar.setAttribute("role", "alert");
+      bar.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#b3261e;color:#fff;font:14px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;padding:10px 16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.35)";
+      bar.textContent = "界面脚本未成功加载（可能是旧缓存、浏览器不兼容或扩展拦截）。请按 Ctrl+F5 强制刷新；若仍无效，请改用 Edge 或 Chrome 浏览器打开，并确认黑色启动窗口显示「服务版本：1.1」。";
+      document.body.appendChild(bar);
+    }, 1500);
+  </script>
+  <noscript>
+    <div style="position:fixed;left:0;right:0;top:0;z-index:99999;background:#b3261e;color:#fff;font:14px/1.6 sans-serif;padding:10px 16px;text-align:center;">
+      本页面需要启用 JavaScript 才能使用（包括右上角「API 设置」）。请在浏览器设置中允许 JavaScript 后刷新页面。
+    </div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "answer": "（离线演示模式：以下结果由本地规则解析问题并调用真实工具计算，未调用大模型。）\n\n**大白菜 · 2026 年 11 月**\n- 月均价：**0.316 元/斤**（0.632 元/公斤）\n- 有效报价天数：**30 天**（分母为有报价天数，不是自然日天数；共 30 条原始报价聚合）\n- 上月（2026-10）月均价 0.389 元/斤（31 天），**环比 -18.77%**\n- 去年同月（2025-11）月均价 0.687 元/斤（30 天），**同比 -54.00%**\n- 月内最高日均价 0.400 元/斤（2026-11-08），最低 0.300 元/斤（2026-11-03）\n口径与提示：价格为北京新发地单一市场挂牌批发价的简单平均（元/斤；元/公斤=×2），无成交量权重，不是官方加权平均价；春节休市 15 天无报价；以上仅作描述性分析，不构成因果结论或采购指令。",
+  "mode": "offline_demo",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "monthly_stats",
+      "arguments": {
+        "product": "大白菜",
+        "year": 2026,
+        "month": 11
+      },
+      "ok": true,
+      "elapsed_ms": 12,
+      "result": {
+        "ok": true,
+        "product": "大白菜",
+        "year": 2026,
+        "month": 11,
+        "month_key": "2026-11",
+        "avg_price_yuan_per_jin": 0.316,
+        "avg_price_yuan_per_kg": 0.632,
+        "n_days": 30,
+        "n_calendar_days": 30,
+        "n_quotes": 30,
+        "prev_month": {
+          "month": "2026-10",
+          "avg_price_yuan_per_jin": 0.389,
+          "n_days": 31
+        },
+        "mom_pct": -18.77,
+        "same_month_last_year": {
+          "month": "2025-11",
+          "avg_price_yuan_per_jin": 0.687,
+          "n_days": 30
+        },
+        "yoy_pct": -54.0,
+        "max_day": {
+          "date": "2026-11-08",
+          "avg_price_yuan_per_jin": 0.4
+        },
+        "min_day": {
+          "date": "2026-11-03",
+          "avg_price_yuan_per_jin": 0.3
+        },
+        "notes": [
+          "月均价分母为该月有报价天数 n_days，不是自然日天数。",
+          "环比/同比由保留 3 位小数后的月均价计算，百分比保留 2 位小数。",
+          "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+        ],
+        "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+      }
+    }
+  ],
+  "charts": [],
+  "tables": [
+    {
+      "title": "大白菜 · 2026-11 月度统计",
+      "columns": [
+        "指标",
+        "数值"
+      ],
+      "rows": [
+        [
+          "月均价",
+          "0.316 元/斤（0.632 元/公斤）"
+        ],
+        [
+          "有效报价天数",
+          "30 天（当月自然日 30 天）"
+        ],
+        [
+          "参与聚合的原始报价",
+          "30 条"
+        ],
+        [
+          "上月（2026-10）均价",
+          "0.389 元/斤（31 天）"
+        ],
+        [
+          "环比",
+          "-18.77%"
+        ],
+        [
+          "去年同月（2025-11）均价",
+          "0.687 元/斤（30 天）"
+        ],
+        [
+          "同比",
+          "-54.00%"
+        ],
+        [
+          "最高日均价",
+          "0.400 元/斤（2026-11-08）"
+        ],
+        [
+          "最低日均价",
+          "0.300 元/斤（2026-11-03）"
+        ]
+      ]
+    }
+  ],
+  "warnings": [],
+  "elapsed_ms": 245,
+  "question": "2026 年 11 月大白菜的月均价是多少？环比、同比各是多少？有多少天有报价？",
+  "run_at": "2026-12-22T15:32:42",
+  "independent_check": {
+    "passed": true,
+    "n_checks": 7,
+    "checks": [
+      {
+        "label": "2026-11 大白菜月均价(元/斤)",
+        "expected_independent": 0.316,
+        "actual_tool": 0.316,
+        "passed": true
+      },
+      {
+        "label": "2026-11 大白菜月均价(元/公斤)",
+        "expected_independent": 0.632,
+        "actual_tool": 0.632,
+        "passed": true
+      },
+      {
+        "label": "有效报价天数",
+        "expected_independent": 30,
+        "actual_tool": 30,
+        "passed": true
+      },
+      {
+        "label": "环比%",
+        "expected_independent": -18.77,
+        "actual_tool": -18.77,
+        "passed": true
+      },
+      {
+        "label": "同比%",
+        "expected_independent": -54.0,
+        "actual_tool": -54.0,
+        "passed": true
+      },
+      {
+        "label": "回答包含关键数值",
+        "expected_independent": "0.316 / -18.77% / -54.00%",
+        "actual_tool": "文本包含",
+        "passed": true
+      },
+      {
+        "label": "全部工具调用成功",
+        "expected_independent": true,
+        "actual_tool": true,
+        "passed": true
+      }
+    ]
+  },
+  "ui_demo_url": "http://127.0.0.1:8765/?q=2026%20%E5%B9%B4%2011%20%E6%9C%88%E5%A4%A7%E7%99%BD%E8%8F%9C%E7%9A%84%E6%9C%88%E5%9D%87%E4%BB%B7%E6%98%AF%E5%A4%9A%E5%B0%91%EF%BC%9F%E7%8E%AF%E6%AF%94%E3%80%81%E5%90%8C%E6%AF%94%E5%90%84%E6%98%AF%E5%A4%9A%E5%B0%91%EF%BC%9F%E6%9C%89%E5%A4%9A%E5%B0%91%E5%A4%A9%E6%9C%89%E6%8A%A5%E4%BB%B7%EF%BC%9F"
+}

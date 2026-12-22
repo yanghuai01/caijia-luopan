@@ -1,0 +1,136 @@
+{
+  "answer": "（离线演示模式：以下结果由本地规则解析问题并调用真实工具计算，未调用大模型。）\n\n**土豆 · 2026-12-21 价格位置**\n- 当前日价格：**0.900 元/斤**（1.800 元/公斤）\n- 近 358 个有报价日（2025-12-22 ~ 2026-12-21）中的分位：**20.67%**（偏低）\n- 中位数 0.980 元/斤；P25 0.930 元/斤；P75 1.100 元/斤；相对中位数 -8.16%\n- 解读：分位表示窗口内有多少比例的日子价格 ≤ 当前价；20.67% 说明当前价在近一年里处于相对较低水平（仅为历史位置描述，不是买入/卖出建议）。\n口径与提示：价格为北京新发地单一市场挂牌批发价的简单平均（元/斤；元/公斤=×2），无成交量权重，不是官方加权平均价；春节休市 15 天无报价；以上仅作描述性分析，不构成因果结论或采购指令。",
+  "mode": "offline_demo",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "get_price_position",
+      "arguments": {
+        "product": "土豆",
+        "target_date": null,
+        "lookback_days": 365
+      },
+      "ok": true,
+      "elapsed_ms": 0,
+      "result": {
+        "ok": true,
+        "product": "土豆",
+        "target_date": "2026-12-21",
+        "requested_date": null,
+        "date_note": null,
+        "current_price_yuan_per_jin": 0.9,
+        "current_price_yuan_per_kg": 1.8,
+        "percentile": 20.67,
+        "median_yuan_per_jin": 0.98,
+        "median_yuan_per_kg": 1.96,
+        "p25_yuan_per_jin": 0.93,
+        "p75_yuan_per_jin": 1.1,
+        "price_vs_median_pct": -8.16,
+        "n_days": 358,
+        "window_start": "2025-12-22",
+        "window_end": "2026-12-21",
+        "lookback_days": 365,
+        "definition": "分位 = 窗口内日价格 ≤ 当前价的天数 / 有效天数 × 100%；数值越高代表当前价在窗口内相对越高。",
+        "notes": [
+          "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+        ],
+        "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+      }
+    }
+  ],
+  "charts": [],
+  "tables": [
+    {
+      "title": "土豆 · 历史价格分位",
+      "columns": [
+        "指标",
+        "数值"
+      ],
+      "rows": [
+        [
+          "目标报价日",
+          "2026-12-21"
+        ],
+        [
+          "当前价格",
+          "0.900 元/斤（1.800 元/公斤）"
+        ],
+        [
+          "历史分位",
+          "20.67%（窗口 2025-12-22~2026-12-21，358 天）"
+        ],
+        [
+          "中位数",
+          "0.980 元/斤（1.960 元/公斤）"
+        ],
+        [
+          "P25 / P75",
+          "0.930 / 1.100 元/斤"
+        ],
+        [
+          "相对中位数偏离",
+          "-8.16%"
+        ]
+      ]
+    }
+  ],
+  "warnings": [],
+  "elapsed_ms": 0,
+  "question": "最新一天土豆的价格处于过去一年的什么分位？中位数是多少？",
+  "run_at": "2026-12-22T15:32:44",
+  "independent_check": {
+    "passed": true,
+    "n_checks": 8,
+    "checks": [
+      {
+        "label": "最新报价日",
+        "expected_independent": "2026-12-21",
+        "actual_tool": "2026-12-21",
+        "passed": true
+      },
+      {
+        "label": "当前价(元/斤)",
+        "expected_independent": 0.9,
+        "actual_tool": 0.9,
+        "passed": true
+      },
+      {
+        "label": "历史分位%",
+        "expected_independent": 20.67,
+        "actual_tool": 20.67,
+        "passed": true
+      },
+      {
+        "label": "中位数(元/斤)",
+        "expected_independent": 0.98,
+        "actual_tool": 0.98,
+        "passed": true
+      },
+      {
+        "label": "P25(元/斤)",
+        "expected_independent": 0.93,
+        "actual_tool": 0.93,
+        "passed": true
+      },
+      {
+        "label": "P75(元/斤)",
+        "expected_independent": 1.1,
+        "actual_tool": 1.1,
+        "passed": true
+      },
+      {
+        "label": "窗口有效天数",
+        "expected_independent": 358,
+        "actual_tool": 358,
+        "passed": true
+      },
+      {
+        "label": "全部工具调用成功",
+        "expected_independent": true,
+        "actual_tool": true,
+        "passed": true
+      }
+    ]
+  },
+  "ui_demo_url": "http://127.0.0.1:8765/?q=%E6%9C%80%E6%96%B0%E4%B8%80%E5%A4%A9%E5%9C%9F%E8%B1%86%E7%9A%84%E4%BB%B7%E6%A0%BC%E5%A4%84%E4%BA%8E%E8%BF%87%E5%8E%BB%E4%B8%80%E5%B9%B4%E7%9A%84%E4%BB%80%E4%B9%88%E5%88%86%E4%BD%8D%EF%BC%9F%E4%B8%AD%E4%BD%8D%E6%95%B0%E6%98%AF%E5%A4%9A%E5%B0%91%EF%BC%9F"
+}

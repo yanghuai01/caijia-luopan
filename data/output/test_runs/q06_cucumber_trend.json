@@ -1,0 +1,129 @@
+{
+  "answer": "（离线演示模式：以下结果由本地规则解析问题并调用真实工具计算，未调用大模型。）\n\n**黄瓜 日价格走势图已生成（2026-01-01 ~ 2026-12-21，元/公斤）**\n- 共 348 个有报价日；首日 2026-01-01：6.100 元/公斤；末日 2026-12-21：7.850 元/公斤；区间变化 +28.69%\n- 区间最低 1.300 元/公斤，最高 8.500 元/公斤；图见下方（data/output/charts/trend_7efedd35.png），绘图数据表：data/output/tables/trend_7efedd35.csv\n- 解读：折线反映日价格波动，虚线为 7 日移动平均；价格为挂牌报价简单平均，不含成交量权重。\n口径与提示：价格为北京新发地单一市场挂牌批发价的简单平均（元/斤；元/公斤=×2），无成交量权重，不是官方加权平均价；春节休市 15 天无报价；以上仅作描述性分析，不构成因果结论或采购指令。",
+  "mode": "offline_demo",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "plot_price_chart",
+      "arguments": {
+        "chart_type": "trend",
+        "product": "黄瓜",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-21",
+        "unit": "元/公斤"
+      },
+      "ok": true,
+      "elapsed_ms": 251,
+      "result": {
+        "ok": true,
+        "chart_type": "trend",
+        "chart_path": "data/output/charts/trend_7efedd35.png",
+        "table_path": "data/output/tables/trend_7efedd35.csv",
+        "unit": "元/公斤",
+        "n_points": 348,
+        "generated_at": "2026-12-22T15:32:44",
+        "notes": [
+          "图表基于新发地挂牌报价的简单平均，非官方加权指数。",
+          "图中纵轴/数值单位：元/公斤；数据时间范围与定义见标题与指标口径说明。"
+        ],
+        "data_summary": {
+          "n_points": 348,
+          "sample_rows": [
+            {
+              "date": "2026-01-01",
+              "product": "黄瓜",
+              "avg_price_yuan_per_jin": 3.05,
+              "avg_price_yuan_per_kg": 6.1,
+              "n_records": 2
+            },
+            {
+              "date": "2026-01-02",
+              "product": "黄瓜",
+              "avg_price_yuan_per_jin": 3.325,
+              "avg_price_yuan_per_kg": 6.65,
+              "n_records": 2
+            },
+            {
+              "date": "2026-01-03",
+              "product": "黄瓜",
+              "avg_price_yuan_per_jin": 3.575,
+              "avg_price_yuan_per_kg": 7.15,
+              "n_records": 2
+            }
+          ],
+          "note": "绘图明细已保存到 table_path，界面展示见 chart_path。"
+        },
+        "caption": "黄瓜日价格走势（2026-01-01~2026-12-21，元/公斤）"
+      }
+    }
+  ],
+  "charts": [
+    {
+      "path": "data/output/charts/trend_7efedd35.png",
+      "table_path": "data/output/tables/trend_7efedd35.csv",
+      "chart_type": "trend",
+      "unit": "元/公斤",
+      "caption": "黄瓜日价格走势（2026-01-01~2026-12-21，元/公斤）"
+    }
+  ],
+  "tables": [],
+  "warnings": [],
+  "elapsed_ms": 251,
+  "question": "画出 2026 年黄瓜的日价格走势图（元/公斤）。",
+  "run_at": "2026-12-22T15:32:45",
+  "independent_check": {
+    "passed": true,
+    "n_checks": 8,
+    "checks": [
+      {
+        "label": "2026年黄瓜有报价日数",
+        "expected_independent": 348,
+        "actual_tool": 348,
+        "passed": true
+      },
+      {
+        "label": "首日 2026-01-01 价格(元/公斤)",
+        "expected_independent": 6.1,
+        "actual_tool": 6.1,
+        "passed": true
+      },
+      {
+        "label": "末日 2026-12-21 价格(元/公斤)",
+        "expected_independent": 7.85,
+        "actual_tool": 7.85,
+        "passed": true
+      },
+      {
+        "label": "区间最低(元/公斤)",
+        "expected_independent": 1.3,
+        "actual_tool": 1.3,
+        "passed": true
+      },
+      {
+        "label": "区间最高(元/公斤)",
+        "expected_independent": 8.5,
+        "actual_tool": 8.5,
+        "passed": true
+      },
+      {
+        "label": "走势图已生成",
+        "expected_independent": "文件存在且 >10KB",
+        "actual_tool": "data/output/charts/trend_7efedd35.png",
+        "passed": true
+      },
+      {
+        "label": "回答包含有报价日数与首末价",
+        "expected_independent": "348天 / 6.100 / 7.850",
+        "actual_tool": "包含",
+        "passed": true
+      },
+      {
+        "label": "全部工具调用成功",
+        "expected_independent": true,
+        "actual_tool": true,
+        "passed": true
+      }
+    ]
+  },
+  "ui_demo_url": "http://127.0.0.1:8765/?q=%E7%94%BB%E5%87%BA%202026%20%E5%B9%B4%E9%BB%84%E7%93%9C%E7%9A%84%E6%97%A5%E4%BB%B7%E6%A0%BC%E8%B5%B0%E5%8A%BF%E5%9B%BE%EF%BC%88%E5%85%83/%E5%85%AC%E6%96%A4%EF%BC%89%E3%80%82"
+}

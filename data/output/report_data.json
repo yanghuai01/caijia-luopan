@@ -1,0 +1,974 @@
+{
+  "generated_at": "2026-12-22T15:33:39",
+  "overview": {
+    "ok": true,
+    "dataset": "北京新发地蔬菜挂牌报价（日×品种聚合表）",
+    "date_range": [
+      "2025-01-01",
+      "2026-12-21"
+    ],
+    "n_rows": 72663,
+    "n_products": 152,
+    "n_dates_with_data": 705,
+    "n_calendar_days": 720,
+    "missing_dates_count": 15,
+    "missing_date_ranges": [
+      "2025-01-28~2025-02-04",
+      "2026-02-17~2026-02-23"
+    ],
+    "missing_dates": [
+      "2025-01-28",
+      "2025-01-29",
+      "2025-01-30",
+      "2025-01-31",
+      "2025-02-01",
+      "2025-02-02",
+      "2025-02-03",
+      "2025-02-04",
+      "2026-02-17",
+      "2026-02-18",
+      "2026-02-19",
+      "2026-02-20",
+      "2026-02-21",
+      "2026-02-22",
+      "2026-02-23"
+    ],
+    "unit": "元/斤（元/公斤=元/斤×2）",
+    "fields": {
+      "date": "日期 YYYY-MM-DD",
+      "product": "蔬菜品名",
+      "avg_price": "当日该品种均价（元/斤），同日多规格/多产地报价的算术平均",
+      "low_price": "当日该品种最低价（元/斤）",
+      "high_price": "当日该品种最高价（元/斤）",
+      "n_records": "参与聚合的原始报价条数",
+      "origin": "产地合并字符串（缺失为空）"
+    },
+    "price_range_yuan_per_jin": {
+      "min": 0.3,
+      "max": 260.5
+    },
+    "daily_rows_min_median_max": [
+      82,
+      106,
+      148
+    ],
+    "origin_missing_pct": 21.04,
+    "coverage_thresholds": {
+      "ge_30_days": 143,
+      "ge_365_days": 106,
+      "under_30_days": 9
+    },
+    "top_products_by_days": [
+      {
+        "product": "丝瓜",
+        "n_days": 705
+      },
+      {
+        "product": "冬瓜",
+        "n_days": 705
+      },
+      {
+        "product": "南北瓜",
+        "n_days": 705
+      },
+      {
+        "product": "卞萝卜",
+        "n_days": 705
+      },
+      {
+        "product": "口蘑",
+        "n_days": 705
+      },
+      {
+        "product": "圆白菜",
+        "n_days": 705
+      },
+      {
+        "product": "土豆",
+        "n_days": 705
+      },
+      {
+        "product": "大白菜",
+        "n_days": 705
+      },
+      {
+        "product": "大葱",
+        "n_days": 705
+      },
+      {
+        "product": "大蒜",
+        "n_days": 705
+      }
+    ],
+    "notes": [
+      "数据为单一市场（北京新发地）挂牌批发价，不是全国均价或零售价。",
+      "15 天无报价全部为春节休市，未做插值，月均价分母为有报价天数。",
+      "价格单位为元/斤；无成交量权重，均为挂牌报价的简单平均。"
+    ]
+  },
+  "key_number": {
+    "ok": true,
+    "product": "大白菜",
+    "year": 2026,
+    "month": 11,
+    "month_key": "2026-11",
+    "avg_price_yuan_per_jin": 0.316,
+    "avg_price_yuan_per_kg": 0.632,
+    "n_days": 30,
+    "n_calendar_days": 30,
+    "n_quotes": 30,
+    "prev_month": {
+      "month": "2026-10",
+      "avg_price_yuan_per_jin": 0.389,
+      "n_days": 31
+    },
+    "mom_pct": -18.77,
+    "same_month_last_year": {
+      "month": "2025-11",
+      "avg_price_yuan_per_jin": 0.687,
+      "n_days": 30
+    },
+    "yoy_pct": -54.0,
+    "max_day": {
+      "date": "2026-11-08",
+      "avg_price_yuan_per_jin": 0.4
+    },
+    "min_day": {
+      "date": "2026-11-03",
+      "avg_price_yuan_per_jin": 0.3
+    },
+    "notes": [
+      "月均价分母为该月有报价天数 n_days，不是自然日天数。",
+      "环比/同比由保留 3 位小数后的月均价计算，百分比保留 2 位小数。",
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "tomato_2026_08": {
+    "ok": true,
+    "product": "番茄",
+    "year": 2026,
+    "month": 8,
+    "month_key": "2026-08",
+    "avg_price_yuan_per_jin": 1.51,
+    "avg_price_yuan_per_kg": 3.019,
+    "n_days": 31,
+    "n_calendar_days": 31,
+    "n_quotes": 93,
+    "prev_month": {
+      "month": "2026-07",
+      "avg_price_yuan_per_jin": 1.525,
+      "n_days": 31
+    },
+    "mom_pct": -0.98,
+    "same_month_last_year": {
+      "month": "2025-08",
+      "avg_price_yuan_per_jin": 1.953,
+      "n_days": 31
+    },
+    "yoy_pct": -22.68,
+    "max_day": {
+      "date": "2026-08-01",
+      "avg_price_yuan_per_jin": 1.867
+    },
+    "min_day": {
+      "date": "2026-08-11",
+      "avg_price_yuan_per_jin": 1.317
+    },
+    "notes": [
+      "月均价分母为该月有报价天数 n_days，不是自然日天数。",
+      "环比/同比由保留 3 位小数后的月均价计算，百分比保留 2 位小数。",
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "tomato_2025_08": {
+    "ok": true,
+    "product": "番茄",
+    "year": 2025,
+    "month": 8,
+    "month_key": "2025-08",
+    "avg_price_yuan_per_jin": 1.953,
+    "avg_price_yuan_per_kg": 3.906,
+    "n_days": 31,
+    "n_calendar_days": 31,
+    "n_quotes": 93,
+    "prev_month": {
+      "month": "2025-07",
+      "avg_price_yuan_per_jin": 2.112,
+      "n_days": 31
+    },
+    "mom_pct": -7.53,
+    "same_month_last_year": null,
+    "yoy_pct": null,
+    "max_day": {
+      "date": "2025-08-27",
+      "avg_price_yuan_per_jin": 2.283
+    },
+    "min_day": {
+      "date": "2025-08-12",
+      "avg_price_yuan_per_jin": 1.817
+    },
+    "notes": [
+      "数据从 2025-01 开始，没有 2024 年同月数据，2025 年同比无法计算。",
+      "月均价分母为该月有报价天数 n_days，不是自然日天数。",
+      "环比/同比由保留 3 位小数后的月均价计算，百分比保留 2 位小数。",
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "volatility_365": {
+    "ok": true,
+    "start_date": "2025-01-01",
+    "end_date": "2026-12-21",
+    "min_days": 365,
+    "top_n": 10,
+    "n_products_total": 152,
+    "n_qualified": 106,
+    "n_excluded_short_coverage": 46,
+    "rows": [
+      {
+        "product": "广茄",
+        "cv_pct": 58.6,
+        "mean_price_yuan_per_jin": 2.081,
+        "mean_price_yuan_per_kg": 4.162,
+        "min_price_yuan_per_jin": 0.4,
+        "max_price_yuan_per_jin": 5.85,
+        "n_days": 705,
+        "rank": 1
+      },
+      {
+        "product": "香菜",
+        "cv_pct": 55.73,
+        "mean_price_yuan_per_jin": 3.312,
+        "mean_price_yuan_per_kg": 6.624,
+        "min_price_yuan_per_jin": 1.25,
+        "max_price_yuan_per_jin": 11.0,
+        "n_days": 705,
+        "rank": 2
+      },
+      {
+        "product": "团生菜",
+        "cv_pct": 55.19,
+        "mean_price_yuan_per_jin": 2.028,
+        "mean_price_yuan_per_kg": 4.056,
+        "min_price_yuan_per_jin": 0.9,
+        "max_price_yuan_per_jin": 6.75,
+        "n_days": 704,
+        "rank": 3
+      },
+      {
+        "product": "线茄",
+        "cv_pct": 51.65,
+        "mean_price_yuan_per_jin": 2.376,
+        "mean_price_yuan_per_kg": 4.752,
+        "min_price_yuan_per_jin": 0.75,
+        "max_price_yuan_per_jin": 5.9,
+        "n_days": 705,
+        "rank": 4
+      },
+      {
+        "product": "莴笋",
+        "cv_pct": 51.06,
+        "mean_price_yuan_per_jin": 1.35,
+        "mean_price_yuan_per_kg": 2.7,
+        "min_price_yuan_per_jin": 0.65,
+        "max_price_yuan_per_jin": 4.65,
+        "n_days": 704,
+        "rank": 5
+      },
+      {
+        "product": "散叶生菜",
+        "cv_pct": 50.06,
+        "mean_price_yuan_per_jin": 2.041,
+        "mean_price_yuan_per_kg": 4.082,
+        "min_price_yuan_per_jin": 0.7,
+        "max_price_yuan_per_jin": 6.5,
+        "n_days": 705,
+        "rank": 6
+      },
+      {
+        "product": "鸡毛菜",
+        "cv_pct": 49.2,
+        "mean_price_yuan_per_jin": 4.468,
+        "mean_price_yuan_per_kg": 8.936,
+        "min_price_yuan_per_jin": 1.75,
+        "max_price_yuan_per_jin": 14.0,
+        "n_days": 502,
+        "rank": 7
+      },
+      {
+        "product": "茄子",
+        "cv_pct": 49.14,
+        "mean_price_yuan_per_jin": 1.601,
+        "mean_price_yuan_per_kg": 3.202,
+        "min_price_yuan_per_jin": 0.6,
+        "max_price_yuan_per_jin": 4.05,
+        "n_days": 705,
+        "rank": 8
+      },
+      {
+        "product": "小米椒",
+        "cv_pct": 49.03,
+        "mean_price_yuan_per_jin": 8.452,
+        "mean_price_yuan_per_kg": 16.904,
+        "min_price_yuan_per_jin": 5.0,
+        "max_price_yuan_per_jin": 21.0,
+        "n_days": 705,
+        "rank": 9
+      },
+      {
+        "product": "贝贝南瓜",
+        "cv_pct": 47.59,
+        "mean_price_yuan_per_jin": 1.967,
+        "mean_price_yuan_per_kg": 3.933,
+        "min_price_yuan_per_jin": 1.0,
+        "max_price_yuan_per_jin": 4.65,
+        "n_days": 705,
+        "rank": 10
+      }
+    ],
+    "definition": "CV = 样本标准差(ddof=1) / 区间均值 × 100%；样本为区间内每个有报价日的 avg_price。",
+    "threshold_note": "仅统计区间内有效报价天数 >= 365 天的品种；放宽 min_days 会让覆盖时间短或季节性上市的品种（如香椿）进入榜单，比较时应披露 n_days 与阈值。",
+    "notes": [
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ]
+  },
+  "volatility_30": {
+    "ok": true,
+    "start_date": "2025-01-01",
+    "end_date": "2026-12-21",
+    "min_days": 30,
+    "top_n": 10,
+    "n_products_total": 152,
+    "n_qualified": 143,
+    "n_excluded_short_coverage": 9,
+    "rows": [
+      {
+        "product": "香椿",
+        "cv_pct": 69.28,
+        "mean_price_yuan_per_jin": 31.583,
+        "mean_price_yuan_per_kg": 63.167,
+        "min_price_yuan_per_jin": 13.5,
+        "max_price_yuan_per_jin": 130.5,
+        "n_days": 69,
+        "rank": 1
+      },
+      {
+        "product": "广茄",
+        "cv_pct": 58.6,
+        "mean_price_yuan_per_jin": 2.081,
+        "mean_price_yuan_per_kg": 4.162,
+        "min_price_yuan_per_jin": 0.4,
+        "max_price_yuan_per_jin": 5.85,
+        "n_days": 705,
+        "rank": 2
+      },
+      {
+        "product": "香菜",
+        "cv_pct": 55.73,
+        "mean_price_yuan_per_jin": 3.312,
+        "mean_price_yuan_per_kg": 6.624,
+        "min_price_yuan_per_jin": 1.25,
+        "max_price_yuan_per_jin": 11.0,
+        "n_days": 705,
+        "rank": 3
+      },
+      {
+        "product": "团生菜",
+        "cv_pct": 55.19,
+        "mean_price_yuan_per_jin": 2.028,
+        "mean_price_yuan_per_kg": 4.056,
+        "min_price_yuan_per_jin": 0.9,
+        "max_price_yuan_per_jin": 6.75,
+        "n_days": 704,
+        "rank": 4
+      },
+      {
+        "product": "线茄",
+        "cv_pct": 51.65,
+        "mean_price_yuan_per_jin": 2.376,
+        "mean_price_yuan_per_kg": 4.752,
+        "min_price_yuan_per_jin": 0.75,
+        "max_price_yuan_per_jin": 5.9,
+        "n_days": 705,
+        "rank": 5
+      },
+      {
+        "product": "莴笋",
+        "cv_pct": 51.06,
+        "mean_price_yuan_per_jin": 1.35,
+        "mean_price_yuan_per_kg": 2.7,
+        "min_price_yuan_per_jin": 0.65,
+        "max_price_yuan_per_jin": 4.65,
+        "n_days": 704,
+        "rank": 6
+      },
+      {
+        "product": "散叶生菜",
+        "cv_pct": 50.06,
+        "mean_price_yuan_per_jin": 2.041,
+        "mean_price_yuan_per_kg": 4.082,
+        "min_price_yuan_per_jin": 0.7,
+        "max_price_yuan_per_jin": 6.5,
+        "n_days": 705,
+        "rank": 7
+      },
+      {
+        "product": "鸡毛菜",
+        "cv_pct": 49.2,
+        "mean_price_yuan_per_jin": 4.468,
+        "mean_price_yuan_per_kg": 8.936,
+        "min_price_yuan_per_jin": 1.75,
+        "max_price_yuan_per_jin": 14.0,
+        "n_days": 502,
+        "rank": 8
+      },
+      {
+        "product": "茄子",
+        "cv_pct": 49.14,
+        "mean_price_yuan_per_jin": 1.601,
+        "mean_price_yuan_per_kg": 3.202,
+        "min_price_yuan_per_jin": 0.6,
+        "max_price_yuan_per_jin": 4.05,
+        "n_days": 705,
+        "rank": 9
+      },
+      {
+        "product": "小米椒",
+        "cv_pct": 49.03,
+        "mean_price_yuan_per_jin": 8.452,
+        "mean_price_yuan_per_kg": 16.904,
+        "min_price_yuan_per_jin": 5.0,
+        "max_price_yuan_per_jin": 21.0,
+        "n_days": 705,
+        "rank": 10
+      }
+    ],
+    "definition": "CV = 样本标准差(ddof=1) / 区间均值 × 100%；样本为区间内每个有报价日的 avg_price。",
+    "threshold_note": "仅统计区间内有效报价天数 >= 30 天的品种；放宽 min_days 会让覆盖时间短或季节性上市的品种（如香椿）进入榜单，比较时应披露 n_days 与阈值。",
+    "notes": [
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ]
+  },
+  "spinach_seasonal": {
+    "ok": true,
+    "product": "菠菜",
+    "years_used": [
+      2025,
+      2026
+    ],
+    "annual_mean_yuan_per_jin": 3.058,
+    "annual_mean_yuan_per_kg": 6.115,
+    "monthly": [
+      {
+        "month": 1,
+        "month_label": "1月",
+        "avg_price_yuan_per_jin": 2.836,
+        "avg_price_yuan_per_kg": 5.672,
+        "seasonal_index": 92.8,
+        "n_days": 58,
+        "by_year": {
+          "2025": 2.054,
+          "2026": 3.518
+        }
+      },
+      {
+        "month": 2,
+        "month_label": "2月",
+        "avg_price_yuan_per_jin": 2.624,
+        "avg_price_yuan_per_kg": 5.249,
+        "seasonal_index": 85.8,
+        "n_days": 45,
+        "by_year": {
+          "2025": 2.198,
+          "2026": 3.112
+        }
+      },
+      {
+        "month": 3,
+        "month_label": "3月",
+        "avg_price_yuan_per_jin": 1.716,
+        "avg_price_yuan_per_kg": 3.432,
+        "seasonal_index": 56.1,
+        "n_days": 62,
+        "by_year": {
+          "2025": 1.564,
+          "2026": 1.869
+        }
+      },
+      {
+        "month": 4,
+        "month_label": "4月",
+        "avg_price_yuan_per_jin": 1.891,
+        "avg_price_yuan_per_kg": 3.782,
+        "seasonal_index": 61.9,
+        "n_days": 60,
+        "by_year": {
+          "2025": 2.091,
+          "2026": 1.692
+        }
+      },
+      {
+        "month": 5,
+        "month_label": "5月",
+        "avg_price_yuan_per_jin": 2.124,
+        "avg_price_yuan_per_kg": 4.248,
+        "seasonal_index": 69.5,
+        "n_days": 62,
+        "by_year": {
+          "2025": 2.377,
+          "2026": 1.871
+        }
+      },
+      {
+        "month": 6,
+        "month_label": "6月",
+        "avg_price_yuan_per_jin": 2.852,
+        "avg_price_yuan_per_kg": 5.704,
+        "seasonal_index": 93.3,
+        "n_days": 60,
+        "by_year": {
+          "2025": 3.105,
+          "2026": 2.599
+        }
+      },
+      {
+        "month": 7,
+        "month_label": "7月",
+        "avg_price_yuan_per_jin": 3.42,
+        "avg_price_yuan_per_kg": 6.84,
+        "seasonal_index": 111.8,
+        "n_days": 62,
+        "by_year": {
+          "2025": 3.54,
+          "2026": 3.299
+        }
+      },
+      {
+        "month": 8,
+        "month_label": "8月",
+        "avg_price_yuan_per_jin": 5.349,
+        "avg_price_yuan_per_kg": 10.698,
+        "seasonal_index": 174.9,
+        "n_days": 62,
+        "by_year": {
+          "2025": 6.174,
+          "2026": 4.523
+        }
+      },
+      {
+        "month": 9,
+        "month_label": "9月",
+        "avg_price_yuan_per_jin": 4.211,
+        "avg_price_yuan_per_kg": 8.423,
+        "seasonal_index": 137.7,
+        "n_days": 60,
+        "by_year": {
+          "2025": 4.552,
+          "2026": 3.87
+        }
+      },
+      {
+        "month": 10,
+        "month_label": "10月",
+        "avg_price_yuan_per_jin": 3.131,
+        "avg_price_yuan_per_kg": 6.261,
+        "seasonal_index": 102.4,
+        "n_days": 62,
+        "by_year": {
+          "2025": 3.973,
+          "2026": 2.289
+        }
+      },
+      {
+        "month": 11,
+        "month_label": "11月",
+        "avg_price_yuan_per_jin": 3.07,
+        "avg_price_yuan_per_kg": 6.14,
+        "seasonal_index": 100.4,
+        "n_days": 60,
+        "by_year": {
+          "2025": 3.792,
+          "2026": 2.347
+        }
+      },
+      {
+        "month": 12,
+        "month_label": "12月",
+        "avg_price_yuan_per_jin": 3.466,
+        "avg_price_yuan_per_kg": 6.933,
+        "seasonal_index": 113.4,
+        "n_days": 52,
+        "by_year": {
+          "2025": 3.913,
+          "2026": 2.807
+        }
+      }
+    ],
+    "peak_month": {
+      "month": 8,
+      "month_label": "8月",
+      "seasonal_index": 174.9
+    },
+    "trough_month": {
+      "month": 3,
+      "month_label": "3月",
+      "seasonal_index": 56.1
+    },
+    "definition": "季节指数 = 某月多年（或指定年份）平均的日价格 / 12 个月均价的算术平均 × 100；>100 表示高于全年平均，<100 表示低于全年平均。",
+    "notes": [
+      "月均价分母为各月有报价天数；春节休市日期无报价不参与计算。",
+      "季节指数只反映该品种在数据年份内的月度高低规律，不代表未来必然重复，也不构成因果解释。",
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "potato_position": {
+    "ok": true,
+    "product": "土豆",
+    "target_date": "2026-12-21",
+    "requested_date": null,
+    "date_note": null,
+    "current_price_yuan_per_jin": 0.9,
+    "current_price_yuan_per_kg": 1.8,
+    "percentile": 20.67,
+    "median_yuan_per_jin": 0.98,
+    "median_yuan_per_kg": 1.96,
+    "p25_yuan_per_jin": 0.93,
+    "p75_yuan_per_jin": 1.1,
+    "price_vs_median_pct": -8.16,
+    "n_days": 358,
+    "window_start": "2025-12-22",
+    "window_end": "2026-12-21",
+    "lookback_days": 365,
+    "definition": "分位 = 窗口内日价格 ≤ 当前价的天数 / 有效天数 × 100%；数值越高代表当前价在窗口内相对越高。",
+    "notes": [
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "market_spring_festival": {
+    "ok": true,
+    "months": [
+      "2025-01",
+      "2026-02"
+    ],
+    "rows": [
+      {
+        "month": "2025-01",
+        "year": 2025,
+        "month_num": 1,
+        "avg_price_yuan_per_jin": 3.67,
+        "avg_price_yuan_per_kg": 7.339,
+        "median_daily_avg_yuan_per_jin": 3.159,
+        "n_days": 27,
+        "n_calendar_days": 31,
+        "missing_days_count": 4,
+        "missing_dates": [
+          "2025-01-28",
+          "2025-01-29",
+          "2025-01-30",
+          "2025-01-31"
+        ],
+        "avg_products_per_day": 100.8,
+        "n_quotes": 3238
+      },
+      {
+        "month": "2026-02",
+        "year": 2026,
+        "month_num": 2,
+        "avg_price_yuan_per_jin": 3.877,
+        "avg_price_yuan_per_kg": 7.753,
+        "median_daily_avg_yuan_per_jin": 3.645,
+        "n_days": 21,
+        "n_calendar_days": 28,
+        "missing_days_count": 7,
+        "missing_dates": [
+          "2026-02-17",
+          "2026-02-18",
+          "2026-02-19",
+          "2026-02-20",
+          "2026-02-21",
+          "2026-02-22",
+          "2026-02-23"
+        ],
+        "avg_products_per_day": 101.9,
+        "n_quotes": 2556
+      }
+    ],
+    "comparison": {
+      "from_month": "2025-01",
+      "to_month": "2026-02",
+      "change_pct": 5.64,
+      "note": "两个月份在报价天数、在报价品种构成上可能不同，变化率仅作描述比较，不能归因于单一因素（如春节）。"
+    },
+    "definition": "月市场等权均价 = 当月各报价日的“全品种 avg_price 算术平均”再对报价日取算术平均；分母为有报价天数。",
+    "notes": [
+      "这是全品种等权简单平均，不是新发地官方蔬菜加权平均价；品种构成变化会影响均值。",
+      "春节休市等无报价日期不参与平均，但会使当月有效天数减少；比较时需披露 n_days 与缺失日期。",
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "cabbage_monthly": {
+    "ok": true,
+    "product": "大白菜",
+    "start_date": "2025-01-01",
+    "end_date": "2026-12-21",
+    "freq": "monthly",
+    "n_rows": 24,
+    "total_daily_points": 705,
+    "truncated": false,
+    "rows": [
+      {
+        "month": "2025-01",
+        "avg_price_yuan_per_jin": 0.487,
+        "avg_price_yuan_per_kg": 0.975,
+        "n_days": 27,
+        "n_quotes": 27
+      },
+      {
+        "month": "2025-02",
+        "avg_price_yuan_per_jin": 0.447,
+        "avg_price_yuan_per_kg": 0.894,
+        "n_days": 24,
+        "n_quotes": 24
+      },
+      {
+        "month": "2025-03",
+        "avg_price_yuan_per_jin": 0.421,
+        "avg_price_yuan_per_kg": 0.841,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2025-04",
+        "avg_price_yuan_per_jin": 0.594,
+        "avg_price_yuan_per_kg": 1.189,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2025-05",
+        "avg_price_yuan_per_jin": 0.389,
+        "avg_price_yuan_per_kg": 0.778,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2025-06",
+        "avg_price_yuan_per_jin": 0.476,
+        "avg_price_yuan_per_kg": 0.953,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2025-07",
+        "avg_price_yuan_per_jin": 0.508,
+        "avg_price_yuan_per_kg": 1.015,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2025-08",
+        "avg_price_yuan_per_jin": 0.617,
+        "avg_price_yuan_per_kg": 1.235,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2025-09",
+        "avg_price_yuan_per_jin": 0.57,
+        "avg_price_yuan_per_kg": 1.14,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2025-10",
+        "avg_price_yuan_per_jin": 0.572,
+        "avg_price_yuan_per_kg": 1.144,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2025-11",
+        "avg_price_yuan_per_jin": 0.687,
+        "avg_price_yuan_per_kg": 1.375,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2025-12",
+        "avg_price_yuan_per_jin": 1.103,
+        "avg_price_yuan_per_kg": 2.205,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-01",
+        "avg_price_yuan_per_jin": 1.131,
+        "avg_price_yuan_per_kg": 2.263,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-02",
+        "avg_price_yuan_per_jin": 1.319,
+        "avg_price_yuan_per_kg": 2.638,
+        "n_days": 21,
+        "n_quotes": 21
+      },
+      {
+        "month": "2026-03",
+        "avg_price_yuan_per_jin": 1.025,
+        "avg_price_yuan_per_kg": 2.049,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-04",
+        "avg_price_yuan_per_jin": 0.493,
+        "avg_price_yuan_per_kg": 0.987,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2026-05",
+        "avg_price_yuan_per_jin": 0.356,
+        "avg_price_yuan_per_kg": 0.712,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-06",
+        "avg_price_yuan_per_jin": 0.446,
+        "avg_price_yuan_per_kg": 0.892,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2026-07",
+        "avg_price_yuan_per_jin": 0.579,
+        "avg_price_yuan_per_kg": 1.157,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-08",
+        "avg_price_yuan_per_jin": 0.576,
+        "avg_price_yuan_per_kg": 1.152,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-09",
+        "avg_price_yuan_per_jin": 0.479,
+        "avg_price_yuan_per_kg": 0.958,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2026-10",
+        "avg_price_yuan_per_jin": 0.389,
+        "avg_price_yuan_per_kg": 0.779,
+        "n_days": 31,
+        "n_quotes": 31
+      },
+      {
+        "month": "2026-11",
+        "avg_price_yuan_per_jin": 0.316,
+        "avg_price_yuan_per_kg": 0.632,
+        "n_days": 30,
+        "n_quotes": 30
+      },
+      {
+        "month": "2026-12",
+        "avg_price_yuan_per_jin": 0.45,
+        "avg_price_yuan_per_kg": 0.899,
+        "n_days": 21,
+        "n_quotes": 21
+      }
+    ],
+    "summary": {
+      "first_date": "2025-01-01",
+      "last_date": "2026-12-21",
+      "n_days": 705,
+      "mean_yuan_per_jin": 0.596,
+      "min_yuan_per_jin": 0.3,
+      "max_yuan_per_jin": 1.35
+    },
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。",
+    "truncated_note": null
+  },
+  "cabbage_2026_07": {
+    "ok": true,
+    "product": "大白菜",
+    "year": 2026,
+    "month": 7,
+    "month_key": "2026-07",
+    "avg_price_yuan_per_jin": 0.579,
+    "avg_price_yuan_per_kg": 1.157,
+    "n_days": 31,
+    "n_calendar_days": 31,
+    "n_quotes": 31,
+    "prev_month": {
+      "month": "2026-06",
+      "avg_price_yuan_per_jin": 0.446,
+      "n_days": 30
+    },
+    "mom_pct": 29.82,
+    "same_month_last_year": {
+      "month": "2025-07",
+      "avg_price_yuan_per_jin": 0.508,
+      "n_days": 31
+    },
+    "yoy_pct": 13.98,
+    "max_day": {
+      "date": "2026-07-12",
+      "avg_price_yuan_per_jin": 0.75
+    },
+    "min_day": {
+      "date": "2026-07-09",
+      "avg_price_yuan_per_jin": 0.38
+    },
+    "notes": [
+      "月均价分母为该月有报价天数 n_days，不是自然日天数。",
+      "环比/同比由保留 3 位小数后的月均价计算，百分比保留 2 位小数。",
+      "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+    ],
+    "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+  },
+  "figures": {
+    "volatility_top10": {
+      "figure": "data/output/figures/fig_volatility_top10.png",
+      "chart_path": "data/output/charts/volatility_bar_e085bf3b.png",
+      "table_path": "data/output/tables/volatility_bar_e085bf3b.csv"
+    },
+    "spinach_monthly": {
+      "figure": "data/output/figures/fig_spinach_monthly.png",
+      "chart_path": "data/output/charts/monthly_bar_c3f354ff.png",
+      "table_path": "data/output/tables/monthly_bar_c3f354ff.csv"
+    },
+    "dabaicai_monthly": {
+      "figure": "data/output/figures/fig_dabaicai_monthly.png",
+      "chart_path": "data/output/charts/monthly_bar_0385721a.png",
+      "table_path": "data/output/tables/monthly_bar_0385721a.csv"
+    },
+    "seasonal_heatmap": {
+      "figure": "data/output/figures/fig_seasonal_heatmap.png",
+      "chart_path": "data/output/charts/heatmap_ad77083b.png",
+      "table_path": "data/output/tables/heatmap_ad77083b.csv"
+    },
+    "cucumber_trend": {
+      "figure": "data/output/figures/fig_cucumber_trend.png",
+      "chart_path": "data/output/charts/trend_7efedd35.png",
+      "table_path": "data/output/tables/trend_7efedd35.csv"
+    },
+    "spinach_box": {
+      "figure": "data/output/figures/fig_spinach_box.png",
+      "chart_path": "data/output/charts/seasonal_box_8f59ce38.png",
+      "table_path": "data/output/tables/seasonal_box_8f59ce38.csv"
+    }
+  }
+}

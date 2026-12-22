@@ -1,0 +1,267 @@
+@page {
+  size: A4;
+  margin: 15mm 15mm 15mm 15mm;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #1b1f1d;
+  font-family: "SimSun", "宋体", "Songti SC", serif;
+  font-size: 9.8pt;
+  line-height: 1.47;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- 封面 ---------- */
+.cover {
+  height: 262mm;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+  padding: 6mm 4mm 0;
+}
+
+.cover-top {
+  text-align: center;
+  font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  font-size: 13pt;
+  letter-spacing: 1px;
+  color: #1b1f1d;
+}
+
+.cover-title {
+  margin-top: 28mm;
+  text-align: center;
+}
+
+.cover-title .course {
+  font-family: "SimHei", "黑体", sans-serif;
+  font-size: 26pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #123a2f;
+}
+
+.cover-title .doc-type {
+  margin-top: 6mm;
+  font-family: "SimHei", "黑体", sans-serif;
+  font-size: 34pt;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #123a2f;
+}
+
+.cover-project {
+  margin: 22mm auto 0;
+  width: 88%;
+  font-size: 14pt;
+  line-height: 2;
+}
+
+.cover-project table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cover-project td {
+  padding: 4px 2px;
+  vertical-align: bottom;
+  border: none;
+}
+
+.cover-project .label {
+  width: 26%;
+  text-align: right;
+  font-family: "SimHei", "黑体", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cover-project .value {
+  border-bottom: 1px solid #333;
+  padding-left: 8px;
+  font-size: 13pt;
+}
+
+.cover-members {
+  margin: 12mm auto 0;
+  width: 92%;
+}
+
+.cover-members .caption {
+  text-align: center;
+  font-family: "SimHei", "黑体", sans-serif;
+  font-size: 11pt;
+  font-weight: 600;
+  margin-bottom: 3mm;
+}
+
+.cover-members table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5pt;
+}
+
+.cover-members th,
+.cover-members td {
+  border: 1px solid #333;
+  padding: 6px 4px;
+  text-align: center;
+  height: 9mm;
+}
+
+.cover-members th {
+  font-family: "SimHei", "黑体", sans-serif;
+  font-weight: 600;
+  background: #f3f0e7;
+}
+
+.cover-note {
+  margin: 3mm 2% 0;
+  font-size: 8.5pt;
+  color: #444;
+  line-height: 1.6;
+}
+
+.cover-date {
+  margin-top: auto;
+  padding-bottom: 12mm;
+  text-align: center;
+  font-size: 13pt;
+}
+
+/* ---------- 正文 ---------- */
+.body {
+  counter-reset: fig tbl;
+}
+
+h1 {
+  font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  font-size: 15pt;
+  font-weight: 700;
+  color: #123a2f;
+  margin: 13pt 0 6pt;
+  padding-bottom: 3pt;
+  border-bottom: 1.4pt solid #123a2f;
+  line-height: 1.35;
+  page-break-after: avoid;
+}
+
+h1:first-of-type { margin-top: 0; }
+
+h2 {
+  font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #1b3f34;
+  margin: 9pt 0 4pt;
+  line-height: 1.4;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: "SimHei", "黑体", sans-serif;
+  font-size: 10.5pt;
+  margin: 7pt 0 3pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 3.6pt;
+  text-indent: 2em;
+  text-align: justify;
+  orphans: 2;
+  widows: 2;
+}
+
+ul, ol {
+  margin: 2pt 0 5pt;
+  padding-left: 2.2em;
+}
+
+li {
+  margin: 1.5pt 0;
+  text-align: justify;
+}
+
+strong { font-weight: 700; }
+
+/* 表格 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3pt 0 8pt;
+  font-size: 8.8pt;
+  line-height: 1.4;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 0.6pt solid #8f9893;
+  padding: 3.2pt 4.5pt;
+  vertical-align: middle;
+  text-align: left;
+}
+
+th {
+  background: #ece8dc;
+  font-family: "SimHei", "黑体", sans-serif;
+  font-weight: 600;
+  color: #123a2f;
+  text-align: center;
+}
+
+td.c, th.c { text-align: center; }
+
+.tbl-caption {
+  text-align: center;
+  font-family: "SimHei", "黑体", sans-serif;
+  font-size: 9pt;
+  font-weight: 600;
+  margin: 6pt 0 2pt;
+  text-indent: 0;
+}
+
+/* 图 */
+figure {
+  margin: 4pt 0 6pt;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  border: 0.5pt solid #d9d4c7;
+}
+
+figcaption {
+  font-size: 8.8pt;
+  color: #333;
+  margin-top: 2.5pt;
+  line-height: 1.45;
+  text-align: center;
+}
+
+img { max-width: 100%; }
+
+/* 引用 / 提示框 */
+blockquote {
+  margin: 4pt 0 6pt;
+  padding: 4pt 8pt;
+  border-left: 2.5pt solid #c9822c;
+  background: #faf5e8;
+  font-size: 9.3pt;
+  color: #4a4234;
+}
+
+blockquote p { text-indent: 0; margin: 0; }
+
+.small { font-size: 8.8pt; color: #444; }
+
+.page-break { page-break-before: always; break-before: page; }
