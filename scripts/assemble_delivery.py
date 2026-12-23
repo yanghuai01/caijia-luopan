@@ -11,10 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DELIVER_ROOT = ROOT.parent / "提交"
-DELIVER = DELIVER_ROOT / "第XX组-Python大数据-菜价罗盘"
+DELIVER = DELIVER_ROOT / "第66组-Python大数据-菜价罗盘"
 SRC_DIR = DELIVER / "01 项目源文件"
 
-VIDEO_TXT = """【待填：B站视频链接，录制并上传后替换】
+VIDEO_TXT = """B站视频链接：（录制并上传后替换本行；请勿填写虚假链接）
 
 建议视频标题：【Python大数据分析】菜价罗盘——新发地蔬菜价格波动分析与采购参考智能体
 
@@ -40,6 +40,8 @@ def ignore_data(dir_path: str, names):
             ignored.append(n)
         if Path(dir_path).name == "raw" and n == "monthly":
             ignored.append(n)
+        if Path(dir_path).name == "output" and n == "logs":  # 运行期诊断日志不属于交付物
+            ignored.append(n)
     return ignored
 
 
@@ -47,6 +49,8 @@ def ignore_report(dir_path: str, names):
     ignored = []
     for n in names:
         if n in {"_preview", "__pycache__"}:
+            ignored.append(n)
+        if n == "菜价罗盘_项目分析报告.pdf":  # 成品 PDF 只在交付顶层保留一份（02 项目分析报告.pdf）
             ignored.append(n)
     return ignored
 
@@ -82,7 +86,7 @@ def main() -> int:
     scripts_dst.mkdir(exist_ok=True)
     for f in ["fetch_xinfadi_range.py", "build_dataset.py", "validate_against_ready.py",
               "recompute_key_number.py", "run_required_questions.py", "generate_report_assets.py",
-              "build_audit_notebook.py", "e2e_ui_playwright.py"]:
+              "build_audit_notebook.py", "e2e_ui_playwright.py", "run_live_verification.py"]:
         if (ROOT / "scripts" / f).exists():
             shutil.copyfile(ROOT / "scripts" / f, scripts_dst / f)
 
@@ -116,6 +120,15 @@ def main() -> int:
     print(f"files: {len(files)}, total: {total/1024/1024:.1f} MB")
     for p in sorted(DELIVER.iterdir()):
         print("  -", p.name, "(dir)" if p.is_dir() else f"({p.stat().st_size/1024:.0f} KB)")
+
+    # 8) 重新打包 ZIP（顶层为交付文件夹）
+    zip_path = DELIVER_ROOT / f"{DELIVER.name}.zip"
+    if zip_path.exists():
+        zip_path.unlink()
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for p in sorted(files):
+            zf.write(p, p.relative_to(DELIVER_ROOT).as_posix())
+    print(f"zip: {zip_path} ({zip_path.stat().st_size/1024/1024:.1f} MB)")
     return 0
 
 

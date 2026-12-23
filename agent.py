@@ -651,19 +651,31 @@ _ALIASES = {
 def _extract_products(question: str) -> List[str]:
     """在问题中找数据中的品种名（长名优先、按出现位置排序）。"""
     data = tools._load_data()
-    hits: List[Tuple[int, str]] = []
+    # 记录 (起始位置, 结束位置, 品种名)；扫描每个品名的全部出现位置，避免只取首次命中
+    hits: List[Tuple[int, int, str]] = []
     for p in data["products"]:
-        idx = question.find(p)
-        if idx >= 0:
-            hits.append((idx, p))
+        for m in re.finditer(re.escape(p), question):
+            hits.append((m.start(), m.end(), p))
     for alias, target in _ALIASES.items():
-        idx = question.find(alias)
-        if idx >= 0 and target in data["by_product"] and not any(t == target for _, t in hits):
-            hits.append((idx, target))
-    # 去掉被更长命中包含的短名（如同时出现“大白菜”和某个短名时）
-    hits_sorted = sorted(hits, key=lambda x: (x[0], -len(x[1])))
+        if target not in data["by_product"]:
+            continue
+        for m in re.finditer(re.escape(alias), question):
+            hits.append((m.start(), m.end(), target))
+    # 去掉被更长命中包含的短名（如“小黄瓜”中的“黄瓜”、“大白菜”中的“白菜”）
+    filtered: List[Tuple[int, int, str]] = []
+    for i, (start, end, name) in enumerate(hits):
+        contained = False
+        for j, (s2, e2, name2) in enumerate(hits):
+            if i == j:
+                continue
+            if s2 <= start and end <= e2 and (e2 - s2) > (end - start):
+                contained = True
+                break
+        if not contained:
+            filtered.append((start, end, name))
+    hits_sorted = sorted(filtered, key=lambda x: (x[0], -(x[1] - x[0])))
     result: List[str] = []
-    for _, name in hits_sorted:
+    for _, _, name in hits_sorted:
         if name not in result:
             result.append(name)
     return result
@@ -841,7 +853,19 @@ def run_offline(question: str) -> Dict[str, Any]:
             res = sess.call("monthly_stats", {"product": product, "year": int(mk[:4]), "month": int(mk[5:7])})
             if not res.get("ok"):
                 return {"answer": _offline_prefix() + f"无法回答：{res.get('error')}", "mode": "offline_demo", "tool_calls": sess.tool_calls, "charts": sess.charts, "tables": sess.tables, "warnings": [res.get("error", "")]}
-            lines = [f"**关于“{product} {mk} 为什么涨价”**", "数据本身**不能确定原因**，只能描述价格变化："]
+            mom_val = res.get("mom_pct")
+            if any(k in q for k in ["跌价", "降价", "下跌", "为什么跌", "为何跌"]):
+                move = "跌价"
+            elif any(k in q for k in ["涨价", "上涨", "为什么涨", "为何涨"]):
+                move = "涨价"
+            elif mom_val is not None and mom_val < 0:
+                move = "跌价"
+            elif mom_val is not None and mom_val > 0:
+                move = "涨价"
+            else:
+                move = "价格变化"
+            title_tail = f"为什么{move}" if move in {"涨价", "跌价"} else "价格变化原因"
+            lines = [f"**关于“{product} {mk} {title_tail}”**", "数据本身**不能确定原因**，只能描述价格变化："]
             lines.append(f"- {mk} 月均价 {res['avg_price_yuan_per_jin']:.3f} 元/斤（{res['avg_price_yuan_per_kg']:.3f} 元/公斤），有效报价 {res['n_days']} 天")
             if res.get("prev_month"):
                 lines.append(f"- 上月 {res['prev_month']['month']} 月均价 {res['prev_month']['avg_price_yuan_per_jin']:.3f} 元/斤，环比 {_fmt_pct(res.get('mom_pct'))}")
@@ -902,7 +926,7 @@ def run_offline(question: str) -> Dict[str, Any]:
             f"- 当前日价格：**{res['current_price_yuan_per_jin']:.3f} 元/斤**（{res['current_price_yuan_per_kg']:.3f} 元/公斤）",
             f"- 近 {res['n_days']} 个有报价日（{res['window_start']} ~ {res['window_end']}）中的分位：**{res['percentile']:.2f}%**（{lvl}）",
             f"- 中位数 {res['median_yuan_per_jin']:.3f} 元/斤；P25 {res['p25_yuan_per_jin']:.3f} 元/斤；P75 {res['p75_yuan_per_jin']:.3f} 元/斤；相对中位数 {_fmt_pct(res.get('price_vs_median_pct'))}",
-            f"- 解读：分位表示窗口内有多少比例的日子价格 ≤ 当前价；{res['percentile']:.2f}% 说明当前价在近一年里处于相对{'较低' if res['percentile'] < 50 else '较高'}水平（仅为历史位置描述，不是买入/卖出建议）。",
+            f"- 解读：分位表示窗口内有多少比例的日子价格 ≤ 当前价；{res['percentile']:.2f}% 说明当前价在近 {res['lookback_days']} 天窗口（{res['n_days']} 个有报价日）里处于相对{'较低' if res['percentile'] < 50 else '较高'}水平（仅为历史位置描述，不是买入/卖出建议）。",
         ]
         return {"answer": _offline_prefix() + "\n".join(lines) + _offline_footer(), "mode": "offline_demo", "tool_calls": sess.tool_calls, "charts": sess.charts, "tables": sess.tables, "warnings": []}
 
@@ -917,7 +941,21 @@ def run_offline(question: str) -> Dict[str, Any]:
         if res.get("comparison"):
             c = res["comparison"]
             lines.append(f"\n- 两月对比：{c['to_month']} 较 {c['from_month']} 变化 **{c['change_pct']:+.2f}%**（按等权均价口径）。")
-        lines.append("- 缺失日期影响：春节休市导致当月有报价天数减少（2025-01 有 27 天、2026-02 有 21 天），月均价分母用有报价天数而不是自然日；同时每天在报价的品种构成不同，等权均值会受品种结构影响（如中位数与均值差异较大），因此只能作描述性对比，不能把差异归因于春节或单一因素，也不是新发地官方加权菜价指数。")
+        missing_parts = [
+            f"{r['month']} 有 {r['n_days']} 个有报价日 / 自然日 {r['n_calendar_days']} 天（缺 {r['missing_days_count']} 天）"
+            for r in res["rows"] if r.get("missing_days_count")
+        ]
+        if missing_parts:
+            lines.append(
+                "- 缺失日期影响：" + "；".join(missing_parts) +
+                "，均为春节等市场休市；月均价分母用有报价天数而不是自然日；同时每天在报价的品种构成不同，"
+                "等权均值会受品种结构影响（如中位数与均值差异较大），因此只能作描述性对比，不能把差异归因于春节或单一因素，也不是新发地官方加权菜价指数。"
+            )
+        else:
+            lines.append(
+                "- 缺失日期影响：所列月份均有报价日，月均价分母用有报价天数；但每天在报价的品种构成不同，等权均值会受品种结构影响（如中位数与均值差异较大），"
+                "因此只能作描述性对比，不能把差异归因于单一因素，也不是新发地官方加权菜价指数。"
+            )
         return {"answer": _offline_prefix() + "\n".join(lines) + _offline_footer(), "mode": "offline_demo", "tool_calls": sess.tool_calls, "charts": sess.charts, "tables": sess.tables, "warnings": ["等权均价受品种构成影响，非官方加权指数"]}
 
     # --- 5) 画走势图 ---
@@ -1113,7 +1151,7 @@ def run_live(question: str, history: Optional[List[Dict[str, str]]] = None, max_
 # 对外统一入口
 # ---------------------------------------------------------------------------
 def answer(question: str, mode: str = "auto", history: Optional[List[Dict[str, str]]] = None,
-           llm_config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+           llm_config: Optional[Dict[str, Any]] = None, max_turns: int = 6) -> Dict[str, Any]:
     """回答问题。
 
     参数：
@@ -1121,6 +1159,7 @@ def answer(question: str, mode: str = "auto", history: Optional[List[Dict[str, s
         mode: "auto"（有模型密钥则在线，否则离线演示）| "offline"（强制离线演示）| "live"（强制在线）。
         history: 可选的历史对话 [{"role": "user"/"assistant", "content": ...}]，仅在线模式使用。
         llm_config: 可选 {"api_key","base_url","model"}，界面填写的请求级模型配置（仅本次使用）。
+        max_turns: 在线模式工具调用循环的最大轮数，默认 6。
 
     返回 dict：answer、mode、tool_calls、charts、tables、warnings、elapsed_ms。
     """
@@ -1129,9 +1168,9 @@ def answer(question: str, mode: str = "auto", history: Optional[List[Dict[str, s
     if mode == "offline":
         out = run_offline(question)
     elif mode == "live":
-        out = run_live(question, history=history, llm_config=llm_config)
+        out = run_live(question, history=history, max_turns=max_turns, llm_config=llm_config)
     elif mode == "auto":
-        out = run_live(question, history=history, llm_config=llm_config) if live_available(llm_config) else run_offline(question)
+        out = run_live(question, history=history, max_turns=max_turns, llm_config=llm_config) if live_available(llm_config) else run_offline(question)
     else:
         out = {"answer": f"未知 mode：{mode}，可选 auto/offline/live。", "mode": "error", "tool_calls": [], "charts": [], "tables": [], "warnings": ["未知 mode"]}
     out.setdefault("tool_calls", [])
@@ -1156,7 +1195,7 @@ def main() -> int:
         except EOFError:
             q = ""
     mode = "offline" if args.offline else "auto"
-    out = answer(q, mode=mode)
+    out = answer(q, mode=mode, max_turns=args.max_turns)
     if args.json:
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:

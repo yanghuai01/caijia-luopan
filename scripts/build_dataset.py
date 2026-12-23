@@ -10,7 +10,9 @@
        均价取均值（保留 3 位小数），最低价取最小，最高价取最大，产地合并去重；
     5. 丢弃均价 <= 0 的记录。
 
-输入：data/raw/monthly/xinfadi_veg_YYYY-MM.jsonl（逐月原始蔬菜报价）
+输入（二选一，自动选择）：
+    - data/raw/monthly/xinfadi_veg_YYYY-MM.jsonl（逐月原始蔬菜报价，开发目录使用）；
+    - data/raw/xinfadi_veg_quotes_<start>_<end>.jsonl（已合并去重的原始报价，提交包仅保留这一份）。
 输出：
     - data/xinfadi_veg_daily_2025-01-01_2026-12-21.csv  （清洗后的日度品种表）
     - data/raw/xinfadi_veg_quotes_2025-01-01_2026-12-21.jsonl（合并去重后的原始蔬菜报价）
@@ -53,6 +55,7 @@ def main() -> int:
     parser.add_argument("--start", default="2025-01-01")
     parser.add_argument("--end", default="2026-12-21")
     parser.add_argument("--monthly-dir", default=None)
+    parser.add_argument("--raw-in", default=None, help="合并后的原始 JSONL；当没有月度分块时读取它")
     parser.add_argument("--out", default=None)
     parser.add_argument("--raw-out", default=None)
     parser.add_argument("--summary-out", default=None)
@@ -64,17 +67,29 @@ def main() -> int:
     raw_out = Path(args.raw_out) if args.raw_out else root / "data" / "raw" / f"xinfadi_veg_quotes_{args.start}_{args.end}.jsonl"
     summary_out = Path(args.summary_out) if args.summary_out else root / "data" / "build_summary.json"
 
+    raw_in = Path(args.raw_in) if args.raw_in else root / "data" / "raw" / f"xinfadi_veg_quotes_{args.start}_{args.end}.jsonl"
+
     start_d = parse_date(args.start).date()
     end_d = parse_date(args.end).date()
     chunks = sorted(monthly_dir.glob("xinfadi_veg_????-??.jsonl"))
-    if not chunks:
-        print(f"未找到月度文件：{monthly_dir}/xinfadi_veg_YYYY-MM.jsonl", file=sys.stderr)
+    if chunks:
+        input_files = chunks
+        input_mode = "monthly_chunks"
+    elif raw_in.exists():
+        # 提交包不包含 data/raw/monthly/ 中间分块，回退到已合并的原始 JSONL，保证可离线复现
+        input_files = [raw_in]
+        input_mode = "merged_jsonl"
+    else:
+        print(
+            f"未找到月度文件（{monthly_dir}/xinfadi_veg_YYYY-MM.jsonl），"
+            f"也未找到合并原始文件（{raw_in}）", file=sys.stderr
+        )
         return 1
 
-    # 合并所有月份原始记录，按接口 id 全局去重
+    # 合并所有原始记录，按接口 id 全局去重
     raw = {}
     duplicate_ids = 0
-    for path in chunks:
+    for path in input_files:
         with path.open("r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
@@ -157,12 +172,14 @@ def main() -> int:
                 r["n_records"], r["origin"],
             ])
 
-    # 写合并去重后的原始蔬菜报价（按日期、id 排序）
-    raw_out.parent.mkdir(parents=True, exist_ok=True)
-    raw_sorted = sorted(raw.values(), key=lambda r: (str(r.get("pubDate", "")), str(r.get("id", ""))))
-    with raw_out.open("w", encoding="utf-8") as f:
-        for r in raw_sorted:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    # 写合并去重后的原始蔬菜报价（按日期、id 排序）；输入本身就是该文件时无需重写
+    same_as_input = input_mode == "merged_jsonl" and raw_in.resolve() == raw_out.resolve()
+    if not same_as_input:
+        raw_out.parent.mkdir(parents=True, exist_ok=True)
+        raw_sorted = sorted(raw.values(), key=lambda r: (str(r.get("pubDate", "")), str(r.get("id", ""))))
+        with raw_out.open("w", encoding="utf-8") as f:
+            for r in raw_sorted:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     # 清洗摘要
     dates = sorted({r["date"] for r in rows})
@@ -185,6 +202,7 @@ def main() -> int:
 
     summary = {
         "date_range": [args.start, args.end],
+        "input_mode": input_mode,
         "monthly_chunks": len(chunks),
         "raw_veg_records": len(raw),
         "raw_duplicate_ids_removed": duplicate_ids,
@@ -215,7 +233,7 @@ def main() -> int:
     }
     summary_out.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"月度文件: {len(chunks)} 个")
+    print(f"输入模式: {input_mode}（{len(input_files)} 个文件）")
     print(f"原始蔬菜报价: {len(raw)} 条（去重 {duplicate_ids}）")
     print(f"保留单位=斤报价: {kept} 条；过滤非斤 {dropped_unit} 条；异常价格/日期 {dropped_bad_price} 条")
     print(f"清洗后日×品种行数: {len(rows)}；品种数: {len(products)}；有报价日期: {len(dates)} 天")

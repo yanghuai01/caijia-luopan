@@ -45,10 +45,14 @@ ROOT = Path(__file__).resolve().parent
 UI_DIR = ROOT / "ui"
 OUTPUT_DIR = ROOT / "data" / "output"
 SUMMARY_JSON = ROOT / "data" / "build_summary.json"
+# 诊断日志统一放在 data/output/logs/，不污染项目根目录（仅路径/状态/UA，不含请求体与密钥）
+LOG_DIR = OUTPUT_DIR / "logs"
 # 界面访问日志（仅路径/状态/UA，不含请求体与密钥）：排查“界面点了没反应”时确认浏览器到底加载了哪个版本的前端
-ACCESS_LOG = ROOT / ".ui_access.log"
+ACCESS_LOG = LOG_DIR / "ui_access.log"
 # 前端自检事件日志（点击「API 设置」、弹窗打开后的实际显示状态；仅诊断用，不含密钥）
-UI_EVENT_LOG = ROOT / ".ui_event.log"
+UI_EVENT_LOG = LOG_DIR / "ui_event.log"
+# 多线程同时写日志时串行化，避免截断/覆盖竞争
+_LOG_LOCK = threading.Lock()
 
 # 服务版本与能力标识：前端据此识别“是否连到了旧版后台进程”，避免旧窗口占用端口导致界面异常
 SERVICE_VERSION = "1.1"
@@ -166,7 +170,7 @@ class Handler(BaseHTTPRequestHandler):
         self._log_access(status, len(body))
 
     def _log_access(self, status: int, size: int) -> None:
-        """把访问记录追加到项目根目录 .ui_access.log（只记方法/路径/状态/大小/UA，不记请求体与密钥）。
+        """把访问记录追加到 data/output/logs/ui_access.log（只记方法/路径/状态/大小/UA，不记请求体与密钥）。
 
         用于排查「API 设置点了没反应」：可以直接看到浏览器请求的是哪个版本的 app.js（?v= 时间戳）、
         有没有请求 /api/status，从而区分旧缓存、脚本被拦截还是前端执行异常。
@@ -180,11 +184,13 @@ class Handler(BaseHTTPRequestHandler):
                 f"{time.strftime('%Y-%m-%d %H:%M:%S')} | {self.command} {self.path[:300]} | {status} | {size}B"
                 f" | ua={ua} | ref={ref}\n"
             )
-            with ACCESS_LOG.open("a", encoding="utf-8") as f:
-                f.write(line)
-            if ACCESS_LOG.stat().st_size > 400_000:  # 只保留最近约 1500 行，避免日志无限增长
-                tail = ACCESS_LOG.read_text(encoding="utf-8", errors="ignore").splitlines()[-1500:]
-                ACCESS_LOG.write_text("\n".join(tail) + "\n", encoding="utf-8")
+            with _LOG_LOCK:
+                ACCESS_LOG.parent.mkdir(parents=True, exist_ok=True)
+                with ACCESS_LOG.open("a", encoding="utf-8") as f:
+                    f.write(line)
+                if ACCESS_LOG.stat().st_size > 400_000:  # 只保留最近约 1500 行，避免日志无限增长
+                    tail = ACCESS_LOG.read_text(encoding="utf-8", errors="ignore").splitlines()[-1500:]
+                    ACCESS_LOG.write_text("\n".join(tail) + "\n", encoding="utf-8")
         except Exception:  # noqa: BLE001
             pass
 
@@ -310,7 +316,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send_json(200, _scrub_key(out, llm_cfg["api_key"]))
 
     def _handle_ui_event(self, payload: Dict[str, Any]) -> None:
-        """记录前端自检事件（点击「API 设置」、弹窗显示状态等），写入 .ui_event.log 用于排查“点了没反应”。
+        """记录前端自检事件（点击「API 设置」、弹窗显示状态等），写入 data/output/logs/ui_event.log。
 
         只接受有限的白名单字段，不接收/不记录任何密钥或大段文本。
         """
@@ -320,8 +326,10 @@ class Handler(BaseHTTPRequestHandler):
         safe = {k: payload.get(k) for k in allowed if k in payload}
         try:
             line = time.strftime("%Y-%m-%d %H:%M:%S") + " | " + json.dumps(safe, ensure_ascii=False)[:4000] + "\n"
-            with UI_EVENT_LOG.open("a", encoding="utf-8") as f:
-                f.write(line)
+            with _LOG_LOCK:
+                UI_EVENT_LOG.parent.mkdir(parents=True, exist_ok=True)
+                with UI_EVENT_LOG.open("a", encoding="utf-8") as f:
+                    f.write(line)
         except Exception:  # noqa: BLE001
             pass
         self._send_json(200, {"ok": True})

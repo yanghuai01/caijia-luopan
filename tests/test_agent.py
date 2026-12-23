@@ -15,6 +15,11 @@ import agent  # noqa: E402
 def test_intent_helpers():
     assert "番茄" in agent._extract_products("西红柿多少钱")
     assert "大白菜" in agent._extract_products("2026年11月大白菜月均价")
+    # 短名被长名包含时只保留长名；但同句后文独立出现的短名仍应识别
+    assert agent._extract_products("2026年11月小黄瓜价格") == ["小黄瓜"]
+    assert agent._extract_products("2026年11月大白菜价格") == ["大白菜"]
+    assert agent._extract_products("小黄瓜和黄瓜价格对比") == ["小黄瓜", "黄瓜"]
+    assert agent._extract_products("大白菜和圆白菜价格对比") == ["大白菜", "圆白菜"]
     assert agent._extract_months("2026 年 11 月大白菜") == ["2026-11"]
     assert agent._extract_months("2026-08 与 2025-08 对比") == ["2026-08", "2025-08"]
     assert agent._extract_months("2026-01-01 到 2026-12-21") == []
@@ -90,9 +95,35 @@ def test_offline_fallback():
     assert "当前支持的问题示例" in out["answer"]
 
 
+def test_offline_reason_title_follows_direction():
+    """原因类问题标题应随涨跌方向变化，不能对跌价问题输出“为什么涨价”。"""
+    down = agent.answer("2026 年 11 月大白菜为什么跌价？", mode="offline")
+    assert "为什么跌价" in down["answer"]
+    assert "为什么涨价" not in down["answer"]
+    up = agent.answer("2026 年 7 月大白菜为什么涨价？", mode="offline")
+    assert "为什么涨价" in up["answer"]
+
+
+def test_offline_market_comparison_uses_actual_months():
+    """全市场月度对比应披露实际查询月份的天数，不能硬编码 2025-01 / 2026-02。"""
+    out = agent.answer("2025-03 和 2026-03 的蔬菜整体均价对比", mode="offline")
+    text = out["answer"]
+    assert "2025-03" in text and "2026-03" in text
+    assert "2025-01 有 27 天" not in text and "2026-02 有 21 天" not in text
+
+
+def test_offline_position_window_is_dynamic():
+    """历史分位解读应使用实际回看窗口，而不是固定写“近一年”。"""
+    out = agent.answer("最新一天土豆的价格处于过去两年的什么分位？", mode="offline")
+    text = out["answer"]
+    assert "730 天窗口" in text
+    assert "近一年里" not in text
+
+
 def test_live_without_key_is_reported_not_faked(monkeypatch):
-    for k in ["DASHSCOPE_API_KEY", "OPENAI_API_KEY", "LLM_API_KEY"]:
+    for k in ["SILICONFLOW_API_KEY", "DASHSCOPE_API_KEY", "OPENAI_API_KEY", "LLM_API_KEY", "OPENAI_BASE_URL", "LLM_MODEL"]:
         monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(agent, "_DOTENV_LOADED", True)  # 避免本机 .env 干扰离线断言
     out = agent.answer("2026 年 11 月大白菜月均价？", mode="live")
     assert out["mode"] == "live_error"
     assert "未配置模型密钥" in out["answer"]

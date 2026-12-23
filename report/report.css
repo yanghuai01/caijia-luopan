@@ -24,44 +24,54 @@ html, body {
   flex-direction: column;
   page-break-after: always;
   break-after: page;
-  padding: 6mm 4mm 0;
+  padding: 0 4mm;
+}
+
+.cover-logo {
+  text-align: center;
+  margin: 0 0 2mm;
+}
+
+.cover-logo img {
+  width: 62mm;
+  height: auto;
 }
 
 .cover-top {
   text-align: center;
   font-family: "SimHei", "黑体", "Microsoft YaHei", sans-serif;
-  font-size: 13pt;
+  font-size: 12.5pt;
   letter-spacing: 1px;
   color: #1b1f1d;
 }
 
 .cover-title {
-  margin-top: 28mm;
+  margin-top: 12mm;
   text-align: center;
 }
 
 .cover-title .course {
   font-family: "SimHei", "黑体", sans-serif;
-  font-size: 26pt;
+  font-size: 23pt;
   font-weight: 700;
   letter-spacing: 2px;
   color: #123a2f;
 }
 
 .cover-title .doc-type {
-  margin-top: 6mm;
+  margin-top: 4mm;
   font-family: "SimHei", "黑体", sans-serif;
-  font-size: 34pt;
+  font-size: 30pt;
   font-weight: 700;
   letter-spacing: 8px;
   color: #123a2f;
 }
 
 .cover-project {
-  margin: 22mm auto 0;
-  width: 88%;
-  font-size: 14pt;
-  line-height: 2;
+  margin: 9mm auto 0;
+  width: 90%;
+  font-size: 12.5pt;
+  line-height: 1.85;
 }
 
 .cover-project table {
@@ -71,12 +81,12 @@ html, body {
 
 .cover-project td {
   padding: 4px 2px;
-  vertical-align: bottom;
+  vertical-align: top;
   border: none;
 }
 
 .cover-project .label {
-  width: 26%;
+  width: 23%;
   text-align: right;
   font-family: "SimHei", "黑体", sans-serif;
   font-weight: 600;
@@ -86,34 +96,34 @@ html, body {
 .cover-project .value {
   border-bottom: 1px solid #333;
   padding-left: 8px;
-  font-size: 13pt;
+  font-size: 11.5pt;
 }
 
 .cover-members {
-  margin: 12mm auto 0;
-  width: 92%;
+  margin: 6mm auto 0;
+  width: 96%;
 }
 
 .cover-members .caption {
   text-align: center;
   font-family: "SimHei", "黑体", sans-serif;
-  font-size: 11pt;
+  font-size: 10.5pt;
   font-weight: 600;
-  margin-bottom: 3mm;
+  margin-bottom: 2mm;
 }
 
 .cover-members table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10.5pt;
+  font-size: 9.5pt;
 }
 
 .cover-members th,
 .cover-members td {
   border: 1px solid #333;
-  padding: 6px 4px;
+  padding: 3px 4px;
   text-align: center;
-  height: 9mm;
+  height: 7.2mm;
 }
 
 .cover-members th {
@@ -122,18 +132,41 @@ html, body {
   background: #f3f0e7;
 }
 
-.cover-note {
-  margin: 3mm 2% 0;
-  font-size: 8.5pt;
-  color: #444;
-  line-height: 1.6;
+.cover-score {
+  margin: 5mm auto 0;
+  width: 96%;
+}
+
+.cover-score table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+}
+
+.cover-score th,
+.cover-score td {
+  border: 1px solid #333;
+  padding: 3px 2px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cover-score th {
+  font-family: "SimHei", "黑体", sans-serif;
+  font-weight: 600;
+  background: #f3f0e7;
+  line-height: 1.3;
+}
+
+.cover-score td {
+  height: 18mm;
 }
 
 .cover-date {
   margin-top: auto;
-  padding-bottom: 12mm;
+  padding-bottom: 2mm;
   text-align: center;
-  font-size: 13pt;
+  font-size: 12pt;
 }
 
 /* ---------- 正文 ---------- */

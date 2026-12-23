@@ -12,7 +12,7 @@
         "min_days": 365
       },
       "ok": true,
-      "elapsed_ms": 74,
+      "elapsed_ms": 80,
       "result": {
         "ok": true,
         "start_date": "2025-01-01",
@@ -142,18 +142,18 @@
         "min_days": 365
       },
       "ok": true,
-      "elapsed_ms": 1559,
+      "elapsed_ms": 1362,
       "result": {
         "ok": true,
         "chart_type": "volatility_bar",
         "chart_path": "data/output/charts/volatility_bar_e085bf3b.png",
         "table_path": "data/output/tables/volatility_bar_e085bf3b.csv",
-        "unit": "元/斤",
+        "unit": "变异系数 CV（%）",
         "n_points": 10,
-        "generated_at": "2026-12-22T15:32:44",
+        "generated_at": "2026-12-23T16:19:32",
         "notes": [
           "图表基于新发地挂牌报价的简单平均，非官方加权指数。",
-          "图中纵轴/数值单位：元/斤；数据时间范围与定义见标题与指标口径说明。"
+          "图中纵轴/数值单位：变异系数 CV（%）；数据时间范围与定义见标题与指标口径说明。"
         ],
         "data_summary": {
           "n_points": 10,
@@ -173,7 +173,7 @@
         "min_days": 30
       },
       "ok": true,
-      "elapsed_ms": 65,
+      "elapsed_ms": 63,
       "result": {
         "ok": true,
         "start_date": "2025-01-01",
@@ -298,7 +298,7 @@
       "path": "data/output/charts/volatility_bar_e085bf3b.png",
       "table_path": "data/output/tables/volatility_bar_e085bf3b.csv",
       "chart_type": "volatility_bar",
-      "unit": "元/斤",
+      "unit": "变异系数 CV（%）",
       "caption": "蔬菜价格波动率排行（Top 10，至少 365 天）"
     }
   ],
@@ -513,9 +513,9 @@
     }
   ],
   "warnings": [],
-  "elapsed_ms": 1699,
+  "elapsed_ms": 1507,
   "question": "2025-01-01 到 2026-12-21 哪些蔬菜价格波动最大？给出前 10 名（至少 365 天数据）并画图；再说明把门槛放宽到 30 天会有什么变化。",
-  "run_at": "2026-12-22T15:32:44",
+  "run_at": "2026-12-23T16:19:33",
   "independent_check": {
     "passed": true,
     "n_checks": 9,

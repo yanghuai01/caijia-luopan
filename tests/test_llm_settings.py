@@ -390,3 +390,5 @@ def test_sample_click_clears_input_and_markdown_tables_render():
     for marker in ["splitMarkdownTableRow", "isMarkdownTableSeparator", "renderMarkdownTable", "md-h", "md-table-wrap"]:
         assert marker in js, marker
     assert ".answer .md-h" in css and ".answer .md-table-wrap" in css
+    # 单星号斜体（在线模型回答中常见）应渲染为 <em>，不残留字面量星号
+    assert 'replace(/\\*([^*\\n]+)\\*/g, "<em>$1</em>")' in js

@@ -320,6 +320,8 @@ def query_price_series(product: str, start_date: str, end_date: str, freq: str =
     s, e, err = _validate_date_range(start_date, end_date)
     if err:
         return err
+    # 统一为补零的 ISO 字符串（接受 2026-1-1 这类未补零输入，避免与主表 YYYY-MM-DD 字符串比较失败）
+    start_date, end_date = s.isoformat(), e.isoformat()
     freq = str(freq or "daily").lower().strip()
     if freq not in {"daily", "weekly", "monthly"}:
         return {"ok": False, "error": "freq 只能是 daily、weekly 或 monthly。"}
@@ -519,6 +521,7 @@ def rank_volatility(start_date: str, end_date: str, top_n: int = 10, min_days: i
     s, e, err = _validate_date_range(start_date, end_date)
     if err:
         return err
+    start_date, end_date = s.isoformat(), e.isoformat()
     try:
         top_n = int(top_n)
         min_days = int(min_days)
@@ -716,6 +719,7 @@ def get_price_position(product: str, target_date: Optional[str] = None, lookback
             return {"ok": False, "error": f"品种“{name}”在 {target_date} 及之前没有报价记录。", "first_date": plist[0]["date"]}
         actual = _parse_date(eligible[-1]["date"])
     actual_str = actual.isoformat()
+    requested_str = td.isoformat() if target_date not in (None, "") else None
     start = actual - timedelta(days=lookback_days - 1)
     window = [r for r in plist if start.isoformat() <= r["date"] <= actual_str]
     if len(window) < 2:
@@ -732,8 +736,8 @@ def get_price_position(product: str, target_date: Optional[str] = None, lookback
         "ok": True,
         "product": name,
         "target_date": actual_str,
-        "requested_date": target_date or None,
-        "date_note": None if not target_date or actual_str == target_date else f"指定日期无报价，使用此前最近报价日 {actual_str}。",
+        "requested_date": requested_str,
+        "date_note": None if not requested_str or actual_str == requested_str else f"指定日期无报价，使用此前最近报价日 {actual_str}。",
         "current_price_yuan_per_jin": _r(current, 3),
         "current_price_yuan_per_kg": _r(current * 2, 3),
         "percentile": _r(percentile, 2),
@@ -909,6 +913,19 @@ def plot_price_chart(chart_type: str, product: Optional[str] = None, start_date:
     if chart_type not in supported:
         return {"ok": False, "error": f"不支持的 chart_type：{chart_type}。支持：{sorted(supported)}"}
 
+    # 统一日期为补零的 ISO 字符串（绘图筛选与 _validate_date_range 使用同一口径）
+    try:
+        if start_date:
+            start_date = _parse_date(start_date).isoformat()
+        if end_date:
+            end_date = _parse_date(end_date).isoformat()
+    except Exception:
+        return {"ok": False, "error": "日期格式错误，请使用 YYYY-MM-DD，例如 2026-11-01。"}
+    if start_date and end_date:
+        _, _, _err = _validate_date_range(start_date, end_date)
+        if _err:
+            return _err
+
     data = _load_data()
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
@@ -939,7 +956,7 @@ def plot_price_chart(chart_type: str, product: Optional[str] = None, start_date:
             xs = [_parse_date(r["date"]) for r in rows]
             ys = [r["avg_price"] * factor for r in rows]
             fig, ax = plt.subplots(figsize=(10, 4.6), dpi=150)
-            ax.plot(xs, ys, color="#c0392b", linewidth=1.4, label=f"日{label}价格")
+            ax.plot(xs, ys, color="#c0392b", linewidth=1.4, label=f"日均价（{label}）")
             if len(ys) >= 14:
                 win = 7
                 ma = [sum(ys[max(0, i - win + 1): i + 1]) / len(ys[max(0, i - win + 1): i + 1]) for i in range(len(ys))]
@@ -1139,18 +1156,25 @@ def plot_price_chart(chart_type: str, product: Optional[str] = None, start_date:
 
     table_path = TABLES_DIR / f"{stem}.csv"
     _save_table(table_rows if chart_type != "seasonal_box" else table_rows, table_path)
+    # 无量纲/指数图表不能标成“元/斤”，否则会误导在线大模型与读者
+    if chart_type == "volatility_bar":
+        out_unit = "变异系数 CV（%）"
+    elif chart_type == "heatmap":
+        out_unit = "季节指数（100=该品种年均价）"
+    else:
+        out_unit = label
     return {
         "ok": True,
         "chart_type": chart_type,
         "chart_path": png_path.resolve().relative_to(ROOT.resolve()).as_posix(),
         "table_path": table_path.resolve().relative_to(ROOT.resolve()).as_posix(),
-        "unit": label,
+        "unit": out_unit,
         "n_points": n_points,
         "data": data_payload,
         "generated_at": generated_at,
         "notes": [
             "图表基于新发地挂牌报价的简单平均，非官方加权指数。",
-            "图中纵轴/数值单位：" + label + "；数据时间范围与定义见标题与指标口径说明。",
+            "图中纵轴/数值单位：" + out_unit + "；数据时间范围与定义见标题与指标口径说明。",
         ],
     }
 

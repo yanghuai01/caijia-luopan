@@ -1,6 +1,6 @@
 # 必测问题运行记录（8 / 8）
 
-- 运行时间：2026-12-22 15:32:45
+- 运行时间：2026-12-23 16:19:34
 - 运行模式：**离线演示模式（offline_demo）** —— 当前环境未配置大模型密钥；由本地规则解析问题并调用真实工具计算，回答开头已明确标注未调用大模型。在线模式（OpenAI 兼容 function calling）代码已实现，配置 `DASHSCOPE_API_KEY` / `OPENAI_API_KEY` 后自动生效。
 - 独立复算：每题的关键数字均由 `scripts/run_required_questions.py` 从原始 JSONL 独立重算（不调用 tools.py），与工具返回值/图表数据/回答文本逐项比对。
 

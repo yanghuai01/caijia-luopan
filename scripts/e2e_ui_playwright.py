@@ -9,7 +9,7 @@
     - 验证：服务商预设、Base URL 自动填充、模型下拉与实时拉取（过滤非对话模型）、测试连接、
       保存并应用、在线 function calling 回答卡片、工具调用记录、密钥不写入 localStorage/sessionStorage、
       刷新页面后密钥清除（只存页面内存）、错误密钥的友好提示；
-    - 产出截图：data/output/screenshots/ui_settings_modal_filled.png、ui_live_answer.png。
+    - 产出截图：data/output/screenshots/ui_settings_modal_filled.png、ui_live_answer_simulated.png。
 
 用法（需要 pip install playwright）：
     python scripts/e2e_ui_playwright.py
@@ -210,8 +210,8 @@ def main() -> int:
             assert GOOD_KEY not in page.content(), "密钥不应出现在页面 HTML 中"
             ok("密钥未写入 localStorage / sessionStorage / cookie，也不出现在页面 HTML 中")
 
-            page.screenshot(path=str(SHOT_DIR / "ui_live_answer.png"), full_page=True)
-            ok("已截图 ui_live_answer.png（在线回答卡片 + 统计表 + 图表 + 工具调用记录）")
+            page.screenshot(path=str(SHOT_DIR / "ui_live_answer_simulated.png"), full_page=True)
+            ok("已截图 ui_live_answer_simulated.png（在线回答卡片 + 统计表 + 图表 + 工具调用记录）")
 
             # ---- 刷新后密钥清除（只在页面内存）----
             page.reload(wait_until="networkidle")

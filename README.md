@@ -50,7 +50,7 @@ python app.py            # 启动后自动打开浏览器 http://127.0.0.1:8765/
 > 1. 关闭**所有**之前打开的黑色启动窗口（每个窗口都是一个服务进程），再重新双击 `启动.bat`（窗口应显示「服务版本：1.1」与「界面地址」）；
 > 2. 在浏览器里按 `Ctrl + F5` 强制刷新页面；建议用 **Edge 或 Chrome**（360 等双核浏览器请切到「极速模式」，IE 兼容模式无法运行界面脚本）；
 > 3. 快速判断是「按钮事件没绑上」还是「脚本整体没执行」：在地址栏把地址改成 `http://127.0.0.1:8765/?settings=1`（或 `http://127.0.0.1:8766/?settings=1`，以黑窗口显示的端口为准）——能自动弹出设置窗口说明后端与脚本都正常，问题在按钮点击/缓存；弹不出来且页面顶部出现红色提示条，说明脚本没有加载成功，请按提示换浏览器或强制刷新；
-> 4. 若仍无效，看页面顶部红色提示条（含「界面脚本未成功加载」或「检测到旧版后台服务」）或启动窗口的报错文字，截图反馈；也可在 `菜价罗盘` 目录执行 `py -3 app.py` 直接观察输出。服务端会把每次访问追加到项目根目录的 `.ui_access.log`（仅时间、路径、状态码、大小与浏览器 UA，不含请求体与密钥）；其中 `GET /static/app.js?v=...` 这一行能确认浏览器实际加载的脚本版本；前端对「API 设置」的点击与弹窗打开后的显示状态会写入同目录 `.ui_event.log`（同样不含密钥），排障时可一并提供。
+> 4. 若仍无效，看页面顶部红色提示条（含「界面脚本未成功加载」或「检测到旧版后台服务」）或启动窗口的报错文字，截图反馈；也可在 `菜价罗盘` 目录执行 `py -3 app.py` 直接观察输出。服务端会把每次访问追加到 `data/output/logs/ui_access.log`（仅时间、路径、状态码、大小与浏览器 UA，不含请求体与密钥）；其中 `GET /static/app.js?v=...` 这一行能确认浏览器实际加载的脚本版本；前端对「API 设置」的点击与弹窗打开后的显示状态会写入同目录 `ui_event.log`（同样不含密钥），排障时可一并提供。
 
 > 若填写的密钥无效，回答卡片会标为“在线调用失败”并给出友好原因，不会伪造结果；想临时回到离线演示，点「清除密钥并切回离线」。
 
@@ -81,6 +81,13 @@ python agent.py "2026 年 8 月番茄的月均价，与 2025 年 8 月相比涨�
 python agent.py --offline "菠菜哪几个月通常最贵？用季节指数说明。" --json        # 输出完整工具调用记录
 ```
 
+真实在线验证（强制 `mode=live`，不会回退离线/模拟；密钥仅从环境变量读取，不写入任何文件）：
+
+```bash
+SILICONFLOW_API_KEY="你的密钥" python scripts/run_live_verification.py
+# 输出脱敏记录到 data/output/live_verification/online_verification_YYYY-MM-DD.json
+```
+
 ### 测试
 
 ```bash
@@ -92,7 +99,7 @@ python -m pytest tests -q
 - `tests/test_live_loop.py`：用本地模拟 OpenAI 兼容接口验证在线 function calling 两轮工具调用回路（不访问外网、不调用真实模型）
 - `tests/test_llm_settings.py`：界面「API 设置」相关——请求级 Key/模型覆盖、`/api/test` 测试连接、`/api/models` 模型列表过滤、`app.py` 路由全链路、base_url 规范化、错误提示与“密钥绝不回显/不写入浏览器持久存储”
 
-当前实测：**38 passed**。
+当前实测：**42 passed**。
 
 ---
 
@@ -128,6 +135,7 @@ python -m pytest tests -q
 │       ├── figures/         # 报告用重命名图表
 │       ├── screenshots/     # 界面截图
 │       ├── test_runs/       # 8 个必测问题的 JSON 记录 + summary.md
+│       ├── live_verification/  # 真实在线模型验证脱敏记录（online_verification_2026-12-23.json）
 │       ├── recompute_key_number_log.txt # 关键数字复算日志
 │       └── report_data.json # 报告数据摘要
 ├── scripts/
@@ -138,6 +146,7 @@ python -m pytest tests -q
 │   ├── run_required_questions.py  # 运行 8 个必测问题 + 逐题独立复算
 │   ├── generate_report_assets.py  # 生成报告图表/表格/数据摘要
 │   ├── build_audit_notebook.py    # 生成并执行审计版 notebook（--execute）
+│   ├── run_live_verification.py   # 真实在线模型验证（密钥只读环境变量，输出脱敏记录）
 │   └── e2e_ui_playwright.py       # 可选：Playwright 界面端到端测试（模拟 SiliconFlow，不访问外网）
 ├── tests/
 │   ├── test_tools.py
@@ -146,10 +155,11 @@ python -m pytest tests -q
 │   └── test_llm_settings.py
 └── report/
     ├── cover.html          # 报告封面（可编辑）
+    ├── haut_logo.jpg       # 封面校徽源图（cover.html 内已 base64 内嵌）
     ├── 报告源稿.md          # 报告正文 6 章（可编辑源稿）
     ├── report.css          # A4 打印样式
     ├── 菜价罗盘_项目分析报告.html
-    └── 菜价罗盘_项目分析报告.pdf  # 由 HTML 打印生成
+    └── 菜价罗盘_项目分析报告.pdf  # 由 HTML 打印生成；交付包顶层另存为 ../02 项目分析报告.pdf
 ```
 
 ### 重新生成报告 PDF（可选）
@@ -166,7 +176,7 @@ pandoc "report/报告源稿.md" -f markdown -t html5 -s --embed-resources \
 #   --print-to-pdf="report/菜价罗盘_项目分析报告.pdf" "file:///绝对路径/report/菜价罗盘_项目分析报告.html"
 ```
 
-报告中组号、成员姓名/学号/院系/专业班级、任课教师、日期及 B 站链接等尚未提供的信息统一为 `【待填：…】` 占位，提交前请替换。
+封面与第 6.1 节已按第 66 组填写 5 名成员姓名、贡献排序与日期（2026-12-23）；学号、院系、专业班级、任课教师仍为空，请打印前补填。B 站视频链接在上传后替换 `03 项目演示视频.txt` 第一行。
 
 ---
 
@@ -285,6 +295,6 @@ python scripts/build_audit_notebook.py --execute
 ```
 
 - notebook 的探索性图保存到 `data/output/notebook/`；工具图表与绘图数据表仍在 `data/output/charts/`、`data/output/tables/`。
-- 界面端到端验证（可选，需 `pip install playwright` 并本机有 Edge）：`python scripts/e2e_ui_playwright.py` 会用本地模拟的 SiliconFlow 接口，自动完成「打开页面自动弹出设置窗 → 填 Key → 获取模型列表 → 测试连接 → 保存并进入 → 提问 → 校验在线回答与工具记录 → 刷新后密钥清除 → 勾选离线模式进入」全流程（共 12 项检查），并输出截图 `data/output/screenshots/ui_settings_modal_filled.png`、`ui_live_answer.png`。
+- 界面端到端验证（可选，需 `pip install playwright` 并本机有 Edge）：`python scripts/e2e_ui_playwright.py` 会用本地模拟的 SiliconFlow 接口，自动完成「打开页面自动弹出设置窗 → 填 Key → 获取模型列表 → 测试连接 → 保存并进入 → 提问 → 校验在线回答与工具记录 → 刷新后密钥清除 → 勾选离线模式进入」全流程（共 12 项检查），并输出截图 `data/output/screenshots/ui_settings_modal_filled.png`、`ui_live_answer_simulated.png`（均为本地模拟接口，不代表真实在线模型）。真实在线验证请使用 `scripts/run_live_verification.py`（密钥只读环境变量，不落盘），输出脱敏记录 `data/output/live_verification/online_verification_YYYY-MM-DD.json`。
 
-> 组号、成员姓名/学号、任课教师、B 站链接等未提供信息在报告中统一用 `【待填：…】` 占位，不编造。
+> 报告不编造成员个人隐私信息：学号、院系、专业班级、任课教师、B 站视频链接待小组补充；已填写的成员姓名来自课程分组名单（第 66 组）。

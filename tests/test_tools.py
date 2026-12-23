@@ -151,6 +151,8 @@ def test_plot_charts_created():
     assert bar["ok"] is True
     assert (ROOT / bar["chart_path"]).exists()
     assert bar["data"]["rows"][0]["product"] == "广茄"
+    assert bar["unit"] == "变异系数 CV（%）"
+    assert "元/斤" not in bar["notes"][1]
 
 
 def test_plot_heatmap_and_box():
@@ -160,6 +162,19 @@ def test_plot_heatmap_and_box():
     hm = tools.plot_price_chart("heatmap", top_n=8, unit="元/斤")
     assert hm["ok"] is True
     assert hm["n_points"] == 8
+    assert "季节指数" in hm["unit"] and "元/斤" not in hm["unit"]
+
+
+def test_unpadded_dates_are_normalized():
+    """接受 YYYY-M-D 输入并按补零后的 ISO 日期过滤，避免误报没有报价记录。"""
+    r = tools.query_price_series("大白菜", "2026-1-1", "2026-1-31")
+    assert r["ok"] is True
+    assert r["start_date"] == "2026-01-01" and r["end_date"] == "2026-01-31"
+    assert r["n_rows"] == 31
+    p = tools.get_price_position("土豆", "2026-12-21", 365)
+    assert p["ok"] is True and p["percentile"] == 20.67
+    chart = tools.plot_price_chart("trend", product="大白菜", start_date="2026-1-1", end_date="2026-1-31")
+    assert chart["ok"] is True and chart["n_points"] == 31
 
 
 def test_error_handling():

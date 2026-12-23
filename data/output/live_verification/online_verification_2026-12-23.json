@@ -1,0 +1,120 @@
+{
+  "verified_at": "2026-12-23T16:36:09",
+  "verification_type": "live_online_model",
+  "forced_mode": "live",
+  "offline_or_mock": false,
+  "provider": "siliconflow",
+  "base_url": "https://api.siliconflow.cn/v1",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "key_source": "environment variable SILICONFLOW_API_KEY (not stored)",
+  "key_stored_in_record": false,
+  "question": "2026 年 11 月大白菜的月均价是多少？环比、同比各是多少？有多少天有报价？",
+  "result": {
+    "answer": "**2026 年 11 月大白菜价格（北京新发地批发市场挂牌报价）**\n\n| 指标 | 数值 |\n|---|---|\n| 月均价 | **0.316 元/斤**（0.632 元/公斤） |\n| 环比（对比 2026 年 10 月，0.389 元/斤） | **-18.77%** |\n| 同比（对比 2025 年 11 月，0.687 元/斤） | **-54.00%** |\n| 有报价天数 | **30 天**（该月共 30 个自然日） |\n| 月内最高价、最低价 | 2026-11-08 为 0.400 元/斤；2026-11-03 为 0.300 元/斤 |\n\n- **口径**：月均价为当月各报价日“同品种多规格、多产地挂牌报价的简单算术平均”的价格再按月取简单平均，没有成交量权重；未采用新发地官方加权平均价，也不是零售价。\n- **统计范围**：北京新发地批发市场，2026-11-01 至 2026-11-30，有效天数 n_days=30（无缺失）。\n- 这是描述性比较，数据本身不能说明涨价或降价的原因。\n\n以上价格是单一批发市场的挂牌报价的简单平均；没有采用成交量权重，也没有考虑休市缺失的影响。",
+    "mode": "live",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "llm_source": "界面填写（仅本次请求）",
+    "elapsed_ms": 13202,
+    "tool_calls": [
+      {
+        "step": 1,
+        "turn": 1,
+        "tool": "monthly_stats",
+        "arguments": {
+          "product": "大白菜",
+          "year": 2026,
+          "month": 11
+        },
+        "ok": true,
+        "elapsed_ms": 286,
+        "result": {
+          "ok": true,
+          "product": "大白菜",
+          "year": 2026,
+          "month": 11,
+          "month_key": "2026-11",
+          "avg_price_yuan_per_jin": 0.316,
+          "avg_price_yuan_per_kg": 0.632,
+          "n_days": 30,
+          "n_calendar_days": 30,
+          "n_quotes": 30,
+          "prev_month": {
+            "month": "2026-10",
+            "avg_price_yuan_per_jin": 0.389,
+            "n_days": 31
+          },
+          "mom_pct": -18.77,
+          "same_month_last_year": {
+            "month": "2025-11",
+            "avg_price_yuan_per_jin": 0.687,
+            "n_days": 30
+          },
+          "yoy_pct": -54.0,
+          "max_day": {
+            "date": "2026-11-08",
+            "avg_price_yuan_per_jin": 0.4
+          },
+          "min_day": {
+            "date": "2026-11-03",
+            "avg_price_yuan_per_jin": 0.3
+          },
+          "notes": [
+            "月均价分母为该月有报价天数 n_days，不是自然日天数。",
+            "环比/同比由保留 3 位小数后的月均价计算，百分比保留 2 位小数。",
+            "无成交量权重，月均价/均价均为挂牌报价的简单平均，不能称为官方加权平均价，也不能据此做因果推断。"
+          ],
+          "unit_note": "主单位为元/斤（换算元/公斤需×2）；均为新发地挂牌报价的简单平均，非官方加权平均价。"
+        }
+      }
+    ],
+    "charts": [],
+    "tables": [
+      {
+        "title": "大白菜 · 2026-11 月度统计",
+        "columns": [
+          "指标",
+          "数值"
+        ],
+        "rows": [
+          [
+            "月均价",
+            "0.316 元/斤（0.632 元/公斤）"
+          ],
+          [
+            "有效报价天数",
+            "30 天（当月自然日 30 天）"
+          ],
+          [
+            "参与聚合的原始报价",
+            "30 条"
+          ],
+          [
+            "上月（2026-10）均价",
+            "0.389 元/斤（31 天）"
+          ],
+          [
+            "环比",
+            "-18.77%"
+          ],
+          [
+            "去年同月（2025-11）均价",
+            "0.687 元/斤（30 天）"
+          ],
+          [
+            "同比",
+            "-54.00%"
+          ],
+          [
+            "最高日均价",
+            "0.400 元/斤（2026-11-08）"
+          ],
+          [
+            "最低日均价",
+            "0.300 元/斤（2026-11-03）"
+          ]
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}

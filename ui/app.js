@@ -106,7 +106,10 @@
   }
 
   function inlineFormat(s) {
-    return s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+    return s
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
   }
 
   // Markdown 表格辅助：拆分 | a | b | 一行，判断 |---|---| 分隔行

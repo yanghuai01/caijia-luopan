@@ -138,7 +138,10 @@ def main() -> int:
     lines.append("## 1. 数据概况与口径\n")
     lines.append("| 指标 | 数值 |")
     lines.append("|---|---|")
-    lines.append(f"| 月度原始文件 | {summary['monthly_chunks']} 个 |")
+    if summary.get("input_mode") == "merged_jsonl":
+        lines.append("| 原始报价输入 | 合并原始报价 JSONL（1 个） |")
+    else:
+        lines.append(f"| 月度原始文件 | {summary['monthly_chunks']} 个 |")
     lines.append(f"| 原始蔬菜报价（去重后） | {summary['raw_veg_records']} 条 |")
     lines.append(f"| 原始报价单位分布 | {summary['raw_units']} |")
     lines.append(f"| 过滤：非“斤”单位 | {summary['filtered_out_non_jin']} 条 |")

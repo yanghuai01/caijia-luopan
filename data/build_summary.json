@@ -3,6 +3,7 @@
     "2025-01-01",
     "2026-12-21"
   ],
+  "input_mode": "monthly_chunks",
   "monthly_chunks": 24,
   "raw_veg_records": 88413,
   "raw_duplicate_ids_removed": 0,

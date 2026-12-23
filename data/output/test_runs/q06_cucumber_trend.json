@@ -13,7 +13,7 @@
         "unit": "元/公斤"
       },
       "ok": true,
-      "elapsed_ms": 251,
+      "elapsed_ms": 247,
       "result": {
         "ok": true,
         "chart_type": "trend",
@@ -21,7 +21,7 @@
         "table_path": "data/output/tables/trend_7efedd35.csv",
         "unit": "元/公斤",
         "n_points": 348,
-        "generated_at": "2026-12-22T15:32:44",
+        "generated_at": "2026-12-23T16:19:33",
         "notes": [
           "图表基于新发地挂牌报价的简单平均，非官方加权指数。",
           "图中纵轴/数值单位：元/公斤；数据时间范围与定义见标题与指标口径说明。"
@@ -68,9 +68,9 @@
   ],
   "tables": [],
   "warnings": [],
-  "elapsed_ms": 251,
+  "elapsed_ms": 247,
   "question": "画出 2026 年黄瓜的日价格走势图（元/公斤）。",
-  "run_at": "2026-12-22T15:32:45",
+  "run_at": "2026-12-23T16:19:33",
   "independent_check": {
     "passed": true,
     "n_checks": 8,
